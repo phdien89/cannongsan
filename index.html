@@ -4,6 +4,73 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cân &amp; Tính Tiền Nông Sản</title>
+  <!-- Đặt trong thẻ <head> của can-nong-san.html -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Cân Nông Sản" />
+<link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+<link id="favIcon" rel="icon" type="image/png" href="" />
+
+<script>
+  (function generateAppIcon() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 180;
+    canvas.height = 180;
+    const ctx = canvas.getContext("2d");
+
+    // Nền xanh lá bo góc chuẩn iOS
+    const grad = ctx.createLinearGradient(0, 0, 180, 180);
+    grad.addColorStop(0, "#15803d");
+    grad.addColorStop(1, "#14532d");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 180, 180);
+
+    // Vẽ biểu tượng cái cân màu trắng ở giữa
+    ctx.strokeStyle = "#ffffff";
+    ctx.fillStyle = "#ffffff";
+    ctx.lineWidth = 8;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    // Trụ đứng & đế cân
+    ctx.beginPath();
+    ctx.moveTo(90, 42);
+    ctx.lineTo(90, 134);
+    ctx.moveTo(58, 134);
+    ctx.lineTo(122, 134);
+    ctx.stroke();
+
+    // Đòn cân ngang
+    ctx.beginPath();
+    ctx.moveTo(42, 66);
+    ctx.lineTo(138, 66);
+    ctx.stroke();
+
+    // Hai đĩa cân trái & phải
+    ctx.beginPath();
+    ctx.moveTo(42, 66);
+    ctx.lineTo(28, 96);
+    ctx.lineTo(56, 96);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(138, 66);
+    ctx.lineTo(124, 96);
+    ctx.lineTo(152, 96);
+    ctx.closePath();
+    ctx.fill();
+
+    // Chữ KG nhỏ bên dưới
+    ctx.font = "bold 20px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("KG", 90, 162);
+
+    const pngUrl = canvas.toDataURL("image/png");
+    document.getElementById("appleTouchIcon").href = pngUrl;
+    document.getElementById("favIcon").href = pngUrl;
+  })();
+</script>
   <style>
     :root {
       --bg: #f1f5f2;
