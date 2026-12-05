@@ -2,1325 +2,1356 @@
 <html lang="vi" style="background-color:#f1f5f2;color-scheme:light;">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cân Nông Sản" />
+  <meta name="theme-color" content="#146c38" />
   <title>Cân &amp; Tính Tiền Nông Sản</title>
-  <!-- Đặt trong thẻ <head> của can-nong-san.html -->
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Cân Nông Sản" />
-<link id="appleTouchIcon" rel="apple-touch-icon" href="" />
-<link id="favIcon" rel="icon" type="image/png" href="" />
-
-<script>
-  (function generateAppIcon() {
-    const canvas = document.createElement("canvas");
-    canvas.width = 180;
-    canvas.height = 180;
-    const ctx = canvas.getContext("2d");
-
-    // Nền xanh lá bo góc chuẩn iOS
-    const grad = ctx.createLinearGradient(0, 0, 180, 180);
-    grad.addColorStop(0, "#15803d");
-    grad.addColorStop(1, "#14532d");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 180, 180);
-
-    // Vẽ biểu tượng cái cân màu trắng ở giữa
-    ctx.strokeStyle = "#ffffff";
-    ctx.fillStyle = "#ffffff";
-    ctx.lineWidth = 8;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    // Trụ đứng & đế cân
-    ctx.beginPath();
-    ctx.moveTo(90, 42);
-    ctx.lineTo(90, 134);
-    ctx.moveTo(58, 134);
-    ctx.lineTo(122, 134);
-    ctx.stroke();
-
-    // Đòn cân ngang
-    ctx.beginPath();
-    ctx.moveTo(42, 66);
-    ctx.lineTo(138, 66);
-    ctx.stroke();
-
-    // Hai đĩa cân trái & phải
-    ctx.beginPath();
-    ctx.moveTo(42, 66);
-    ctx.lineTo(28, 96);
-    ctx.lineTo(56, 96);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(138, 66);
-    ctx.lineTo(124, 96);
-    ctx.lineTo(152, 96);
-    ctx.closePath();
-    ctx.fill();
-
-    // Chữ KG nhỏ bên dưới
-    ctx.font = "bold 20px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("KG", 90, 162);
-
-    const pngUrl = canvas.toDataURL("image/png");
-    document.getElementById("appleTouchIcon").href = pngUrl;
-    document.getElementById("favIcon").href = pngUrl;
-  })();
-</script>
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="appFavicon" rel="icon" type="image/png" href="" />
   <style>
     :root {
+      --green: #15803d;
+      --green-header: #146c38;
+      --green-dark: #166534;
+      --green-soft: #dcfce7;
+      --green-tint: #f0fdf4;
       --bg: #f1f5f2;
-      --surface: #ffffff;
-      --surface-subtle: #f8faf9;
-      --surface-tint: #f0fdf4;
-      --brand: #14532d;
-      --brand-primary: #15803d;
-      --brand-soft: #dcfce7;
-      --brand-border: #86efac;
-      --accent-blue-soft: #eff6ff;
-      --accent-blue-border: #bfdbfe;
-      --accent-amber-soft: #fffbeb;
-      --accent-amber-border: #fde68a;
-      --ink: #0f172a;
-      --ink-muted: #64748b;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
       --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --radius-xl: 14px;
-      --radius-lg: 11px;
-      --radius-md: 9px;
-      --radius-sm: 7px;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.14);
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --red: #dc2626;
+      --radius: 16px;
     }
 
     * {
       box-sizing: border-box;
-      min-width: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      max-width: 100vw;
-      min-height: 100vh;
-      background-color: #f1f5f2;
-      color: #0f172a;
-      font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
-    /* Header 2 dòng hiện đại */
-    .topbar {
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    button {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* ================= HEADER ================= */
+    .app-header {
+      background: linear-gradient(135deg, #146c38 0%, #15803d 100%);
+      color: #ffffff;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 12px 12px;
       position: sticky;
       top: 0;
-      z-index: 30;
-      width: 100%;
-      background: linear-gradient(135deg, #14532d 0%, #166534 55%, #15803d 100%);
-      color: #ffffff;
-      padding: 9px 12px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 4px 14px rgba(20, 83, 45, 0.2);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
 
-    .topbar-row-1 {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .brand-logo {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      line-height: 1.2;
-      color: #ffffff;
-    }
-
-    .topbar-row-2 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      width: 100%;
-    }
-
-    .top-btn {
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
-      padding: 7px 5px;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.15;
-      cursor: pointer;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.16);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-align: center;
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-
-    .top-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .top-btn:active {
-      transform: scale(0.97);
-    }
-
-    .top-btn.pdf {
-      background: #ffffff;
-      color: var(--brand);
-      border-color: #ffffff;
-    }
-
-    .top-btn.pdf:hover {
-      background: #f0fdf4;
-    }
-
-    .top-btn.new {
-      background: #dc2626;
-      border-color: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
-    .top-btn.new:hover {
-      background: #b91c1c;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 960px;
+    .header-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 10px 34px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .card {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 11px 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Banner thông báo khi đang Tạm dừng */
-    .paused-banner {
-      display: none;
-      background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
-      border: 1px solid var(--accent-blue-border);
-      border-radius: var(--radius-lg);
-      padding: 10px 11px;
+    .brand-row {
+      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-xs);
+      gap: 10px;
     }
 
-    .paused-banner.show {
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       display: flex;
-    }
-
-    .paused-banner-text {
-      font-size: 12px;
-      color: #1e3a8a;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .paused-banner-actions {
-      display: flex;
-      gap: 6px;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    /* Thanh thông tin gọn trên cùng thẻ nhập */
-    .meta-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #f1f5f9;
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .meta-strip strong {
-      color: var(--ink);
-      font-weight: 800;
+    .nav-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .nav-btn {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-btn.pdf {
+      background: #ffffff;
+      color: var(--green-header);
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    .nav-btn.danger {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+      font-weight: 700;
+    }
+
+    /* ================= MAIN LAYOUT ================= */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 10px calc(28px + env(safe-area-inset-bottom)) 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    @media (orientation: landscape) and (min-width: 640px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-actions {
+        width: auto;
+        min-width: 400px;
+      }
+      .main-wrap {
+        display: grid;
+        grid-template-columns: 1.04fr 0.96fr;
+        align-items: start;
+        gap: 12px;
+      }
+    }
+
+    /* ================= CARD & TOP META BAR ================= */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 12px;
+      border: 1px solid #e2e8e4;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Single-line top metadata bar */
+    .meta-one-line {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .meta-pill:active {
+      transform: scale(0.97);
+    }
+
+    .meta-crop {
+      background: #fefce8;
+      border-color: #fde047;
+      color: #854d0e;
+      flex-shrink: 0;
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta-farmer {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      justify-content: flex-start;
+    }
+
+    .meta-farmer span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .meta-price {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #15803d;
+      flex-shrink: 0;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      justify-content: center;
+      height: 28px;
+      padding: 0 8px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
-      margin-left: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .status-badge.open {
+    .status-active {
       background: #fef3c7;
       color: #92400e;
-      border: 1px solid #fde68a;
+      border: 1px solid #fcd34d;
     }
 
-    .status-badge.paused {
+    .status-paused {
       background: #dbeafe;
       color: #1e40af;
-      border: 1px solid #bfdbfe;
+      border: 1px solid #93c5fd;
     }
 
-    .status-badge.finished {
+    .status-finished {
       background: #dcfce7;
       color: #166534;
       border: 1px solid #86efac;
     }
 
-    .meta-note-pill {
-      display: none;
-      width: 100%;
-      font-size: 11px;
-      font-weight: 600;
-      color: #92400e;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 6px;
-      padding: 3px 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .meta-note-pill.show {
-      display: block;
-    }
-
-    .meta-farmer-pill {
-      display: none;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #14532d;
-      background: #dcfce7;
-      border: 1px solid #86efac;
-      border-radius: 999px;
-      padding: 2px 8px;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .meta-farmer-pill.show {
-      display: inline-flex;
-    }
-
-    /* Hàng nhập liệu gộp 2 cột: Ô số cân đang chọn + Nút Thêm */
-    .input-bar {
+    /* ================= WEIGHT DISPLAY + ADD BUTTON ================= */
+    .weight-action-row {
       display: grid;
-      grid-template-columns: 1fr minmax(108px, auto);
+      grid-template-columns: 1.35fr 1fr;
       gap: 8px;
-      align-items: stretch;
+      margin-bottom: 12px;
     }
 
-    .box-val {
-      height: 50px;
-      border: 1.5px solid var(--brand-primary);
-      border-radius: var(--radius-sm);
-      padding: 4px 10px;
-      background: var(--surface-tint);
+    .weight-display-box {
+      background: var(--green-tint);
+      border: 2px solid var(--green);
+      border-radius: 12px;
+      padding: 6px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      justify-content: center;
+      min-height: 62px;
     }
 
-    .box-label {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
+    .weight-display-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #4b5563;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
-      line-height: 1.1;
     }
 
-    .box-input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      text-align: center;
-      font-size: 20px;
-      font-weight: 800;
+    .weight-display-value {
+      font-size: 27px;
+      font-weight: 400;
+      color: var(--green-dark);
       line-height: 1.15;
-      color: var(--brand);
-      padding: 1px 0 0;
-      caret-color: transparent;
-      user-select: none;
-      font-variant-numeric: tabular-nums;
     }
 
-    .box-input:focus {
-      outline: none;
-    }
-
-    .add-btn {
-      height: 50px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+    .btn-add-weight {
+      background: var(--green);
       color: #ffffff;
-      font-weight: 800;
-      font-size: 13.5px;
-      letter-spacing: 0.2px;
-      padding: 0 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.24);
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-
-    .add-btn:hover:not(:disabled) {
-      filter: brightness(1.04);
-    }
-
-    .add-btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    .add-btn:disabled,
-    .num-btn:disabled,
-    .arrow-btn:disabled,
-    .small-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-
-    /* Dãy chọn nhanh Ký và Gam */
-    .quick-block {
-      margin-top: 9px;
-    }
-
-    .quick-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
       font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 5px;
-      gap: 6px;
-      flex-wrap: wrap;
+      letter-spacing: 0.4px;
+      min-height: 62px;
+      box-shadow: 0 4px 10px rgba(21, 128, 61, 0.25);
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
-    .quick-pager {
+    .btn-add-weight:active:not(:disabled) {
+      transform: scale(0.97);
+      background: var(--green-dark);
+    }
+
+    .btn-add-weight:disabled {
+      background: #9ca3af;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* ================= QUICK SELECTOR GRIDS + SWIPE ================= */
+    .selector-section {
+      margin-top: 8px;
+    }
+
+    .selector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+
+    .selector-hint {
+      font-weight: 400;
+      color: #6b7280;
+      font-size: 11.5px;
+    }
+
+    .selector-track {
       display: grid;
-      grid-template-columns: 32px minmax(0, 1fr) 32px;
-      gap: 5px;
+      grid-template-columns: 34px 1fr 34px;
+      gap: 6px;
       align-items: stretch;
     }
 
-    .arrow-btn {
-      min-height: 36px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: #f1f5f9;
-      color: var(--ink);
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
+    .step-arrow {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      color: #1f2937;
+      font-size: 17px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0;
-      transition: background-color 0.14s ease, transform 0.1s ease;
     }
 
-    .arrow-btn:hover:not(:disabled) {
-      background: #e2e8f0;
+    .step-arrow:active:not(:disabled) {
+      background: #e5e7eb;
     }
 
-    .arrow-btn:active:not(:disabled) {
-      transform: scale(0.96);
+    .step-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .grid-viewport {
+      overflow: hidden;
+      border-radius: 10px;
     }
 
     .num-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 5px;
+      touch-action: pan-y;
+      will-change: transform, opacity;
     }
 
-    .num-btn {
-      height: 36px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      box-shadow: var(--shadow-xs);
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
-    }
-
-    .num-btn:hover:not(:disabled) {
-      border-color: #94a3b8;
-      background: #f8fafc;
-    }
-
-    .num-btn:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    .num-btn.selected {
-      background: var(--brand-primary);
-      color: #ffffff;
-      border-color: var(--brand-primary);
-      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.24);
-    }
-
-    /* 4 ô thống kê */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-    }
-
-    @media (min-width: 640px) {
-      .stats {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+    @keyframes slideInFromRight {
+      0% {
+        opacity: 0.3;
+        transform: translateX(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
       }
     }
 
-    .stat-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
-      background: var(--surface-subtle);
+    @keyframes slideInFromLeft {
+      0% {
+        opacity: 0.3;
+        transform: translateX(-30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
     }
 
-    .stat-item .t {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
+    .num-grid.slide-next {
+      animation: slideInFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .stat-item .v {
-      font-size: 15px;
-      font-weight: 800;
-      margin-top: 2px;
-      color: var(--ink);
+    .num-grid.slide-prev {
+      animation: slideInFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .stat-item.money {
-      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
-      border-color: var(--brand-border);
-    }
-
-    .stat-item.money .v {
-      color: var(--brand);
-    }
-
-    /* Sổ cân & cụm nút quản lý phiên */
-    .table-top {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .table-top h3 {
-      margin: 0;
+    .num-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background-color: #ffffff;
+      color: #111827;
       font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
+      font-weight: 400;
+      padding: 0 2px;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
     }
 
-    .hint-text {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 2px;
+    .num-btn:active:not(:disabled) {
+      transform: scale(0.95);
     }
 
-    .session-controls-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      width: 100%;
-    }
-
-    .small-btn {
-      border: 1px solid var(--border-strong);
-      background: #ffffff;
-      color: var(--ink);
-      border-radius: var(--radius-sm);
-      padding: 7px 4px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-align: center;
-      box-shadow: var(--shadow-xs);
-      transition: background-color 0.14s ease, transform 0.1s ease;
-    }
-
-    .small-btn:hover:not(:disabled) {
-      background: #f8fafc;
-    }
-
-    .small-btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    .small-btn.pause-inline {
-      background: #2563eb;
-      color: #ffffff;
-      border-color: #2563eb;
-    }
-
-    .small-btn.pause-inline:hover:not(:disabled) {
-      background: #1d4ed8;
-    }
-
-    .small-btn.pause-inline.resuming {
-      background: #0284c7;
-      border-color: #0284c7;
-    }
-
-    .small-btn.finish-inline {
-      background: #d97706;
-      color: #ffffff;
-      border-color: #d97706;
-    }
-
-    .small-btn.finish-inline:hover:not(:disabled) {
-      background: #b45309;
-    }
-
-    .small-btn.finish-inline.done {
-      background: #047857;
-      border-color: #047857;
-    }
-
-    .blocks-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .dot-card {
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: #ffffff;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .dot-title {
-      background: #f1f5f9;
-      border-bottom: 1px solid var(--border-strong);
-      padding: 6px 9px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--ink);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .matrix-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 12px;
-    }
-
-    .matrix-table td {
-      border: 1px solid #e2e8f0;
-      padding: 6px 2px;
-      text-align: center;
+    /* Force dark green fill and crisp white text on iOS Safari */
+    .num-btn.selected {
+      background-color: #15803d !important;
+      border-color: #15803d !important;
+      color: #ffffff !important;
       font-weight: 600;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.3);
     }
 
-    .cell-clickable {
-      cursor: pointer;
-      background: #ffffff;
-      transition: background-color 0.12s ease, color 0.12s ease;
-    }
-
-    .cell-clickable:hover {
-      background: #f0fdf4;
-      color: var(--brand);
-      font-weight: 800;
-    }
-
-    .cell-clickable:active {
-      background: #dcfce7;
-    }
-
-    .cell-paused {
+    .num-btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
-      background: #f8fafc;
+    }
+
+    /* ================= SUMMARY 2x2 GRID ================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-box.money {
+      background: var(--green-tint);
+      border-color: #86efac;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 400;
       color: #64748b;
     }
 
-    .cell-empty {
-      color: #cbd5e1;
-      background: #fcfcfd;
+    .stat-value {
+      font-size: 20px;
+      font-weight: 400;
+      color: #0f172a;
+      margin-top: 2px;
+      word-break: break-word;
     }
 
-    .col-total-row td {
-      background: var(--brand-soft);
-      color: #14532d;
-      font-weight: 800;
+    .stat-box.money .stat-value {
+      color: var(--green);
+      font-weight: 700;
     }
 
-    .dot-total-row td {
-      background: var(--accent-blue-soft);
-      color: #1e3a8a;
-      font-weight: 800;
+    /* ================= BATCH LEDGER (5 COLS VERTICAL FILL) ================= */
+    .ledger-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .ledger-sub {
+      margin: 3px 0 11px 0;
       font-size: 12.5px;
-      padding: 7px 8px;
-      border-top: 1px solid var(--accent-blue-border);
+      font-weight: 400;
+      color: #64748b;
+      line-height: 1.35;
+    }
+
+    .ledger-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .act-btn {
+      height: 39px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .act-pause {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .act-resume {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .act-finish {
+      background: var(--amber);
+      color: #ffffff;
+    }
+
+    .act-reopen {
+      background: #4b5563;
+      color: #ffffff;
+    }
+
+    .act-undo {
+      background: #ffffff;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+
+    .act-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .batch-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .batch-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .batch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #0f172a;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .batch-sum {
+      color: #15803d;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .ledger-table td {
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0;
+      text-align: center;
+      height: 40px;
+      vertical-align: middle;
+    }
+
+    .ledger-table td:last-child {
+      border-right: none;
+    }
+
+    /* Bold weight for individual weight entries */
+    .cell-val-btn {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .cell-val-btn:active {
+      background: var(--green-tint);
+      color: var(--green-dark);
+    }
+
+    .cell-empty-dash {
+      color: #cbd5e1;
+      font-size: 15px;
+      font-weight: 400;
+      user-select: none;
+    }
+
+    /* Bold weight for column subtotals */
+    .ledger-col-sums td {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 15px;
+      font-weight: 700;
+      height: 38px;
+      border-bottom: 1px solid #bbf7d0;
+    }
+
+    .ledger-col-sums td.col-empty {
+      color: #86efac;
+      font-weight: 400;
+    }
+
+    /* Bold weight for important batch total line */
+    .batch-footer-total {
+      background: #f8fafc;
+      color: #1d4ed8;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #64748b;
+      font-size: 13.5px;
+      font-weight: 400;
+      padding: 18px 10px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
     }
 
     .audit-box {
       margin-top: 10px;
-      border: 1px solid var(--accent-amber-border);
-      background: var(--accent-amber-soft);
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
-    }
-
-    .audit-head {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 9px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 400;
       color: #92400e;
-      margin-bottom: 5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
-    .audit-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 11.5px;
-      color: #334155;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      max-height: 140px;
-      overflow-y: auto;
-    }
-
-    .audit-time {
+    .audit-title {
       font-weight: 700;
-      color: #92400e;
+      margin-bottom: 4px;
     }
 
-    /* Modals */
+    .audit-item {
+      padding: 3px 0;
+      border-top: 1px dashed #fcd34d;
+    }
+
+    /* ================= MODALS ================= */
     .modal-backdrop {
-      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.52);
-      z-index: 60;
-      padding: 12px;
+      background: rgba(15, 23, 42, 0.56);
+      z-index: 80;
+      display: none;
       align-items: center;
       justify-content: center;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-box {
+    .modal-card {
       background: #ffffff;
-      color: var(--ink);
-      border-radius: var(--radius-xl);
       width: 100%;
-      max-width: 500px;
-      max-height: 88vh;
+      max-width: 470px;
+      max-height: 90vh;
       overflow-y: auto;
-      padding: 15px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.22);
     }
 
     .modal-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 11px;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .modal-head h3 {
+    .modal-title {
       margin: 0;
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
     }
 
-    .form-grid {
+    .icon-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+    .form-group {
+      margin-bottom: 10px;
     }
 
-    .form-field.full {
-      grid-column: 1 / -1;
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 4px;
     }
 
-    .form-field label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .form-field input,
-    .form-field select {
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      font-size: 14px;
+    .form-control {
       width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      padding: 0 11px;
+      font-size: 15px;
+      font-weight: 400;
+      color: #0f172a;
       background: #ffffff;
-      color: var(--ink);
     }
 
-    .form-field input:focus,
-    .form-field select:focus {
+    .form-control:focus {
       outline: none;
-      border-color: var(--brand-primary);
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
     }
 
-    .modal-foot {
-      margin-top: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .modal-foot-right {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .summary-card {
-      background: #f0fdf4;
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-md);
-      padding: 10px;
+    textarea.form-control {
+      height: auto;
+      padding: 9px 11px;
+      resize: vertical;
       font-size: 13px;
-      line-height: 1.55;
-      color: #14532d;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #1f2937;
+      font-size: 12.5px;
+      font-weight: 400;
+    }
+
+    .chip-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .quick-delta-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .delta-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid #d1d5db;
+      background: #f3f4f6;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--green);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-blue {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--red);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ================= BACKUP BOX IN SETTINGS ================= */
+    .backup-card-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px;
+      margin-top: 10px;
+    }
+
+    .backup-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .backup-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .btn-expand-backup {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .backup-card-desc {
+      font-size: 12px;
+      font-weight: 400;
+      color: #475569;
+      margin: 0 0 9px 0;
+    }
+
+    .backup-btn-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    /* ================= HISTORY MODAL ================= */
+    .history-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-history-backup {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .filter-tabs-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
       margin-bottom: 9px;
     }
 
-    .summary-card.blue {
-      background: var(--accent-blue-soft);
-      border-color: var(--accent-blue-border);
-      color: #1e3a8a;
-    }
-
-    .history-filter-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-chip {
-      border: 1px solid var(--border);
-      background: #f1f5f9;
-      color: var(--ink);
+    .filter-tab {
+      height: 34px;
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 12.5px;
+      font-weight: 400;
+      padding: 0 4px;
+      white-space: nowrap;
     }
 
-    .filter-chip.active {
-      background: var(--brand-primary);
+    .filter-tab.active {
+      background: var(--green);
+      border-color: var(--green);
       color: #ffffff;
-      border-color: var(--brand-primary);
-    }
-
-    .history-search {
-      width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      font-size: 13.5px;
-      margin-bottom: 8px;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 52vh;
-      overflow-y: auto;
+      font-weight: 600;
     }
 
     .history-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 9px 10px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
       background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
     }
 
-    .history-item.active-session {
-      border-color: var(--brand-primary);
-      background: #f0fdf4;
-    }
-
-    .history-item.paused-item {
-      border-left: 4px solid #2563eb;
-    }
-
-    .history-item.finished-item {
-      border-left: 4px solid #15803d;
-    }
-
-    .h-top {
+    .history-item-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      margin-bottom: 5px;
     }
 
-    .h-date {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .h-note {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #92400e;
-      background: #fef3c7;
-      padding: 2px 7px;
-      border-radius: 5px;
-      display: inline-block;
-    }
-
-    .h-meta {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-    }
-
-    .h-audit {
-      font-size: 11px;
-      color: #92400e;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 5px;
-      padding: 4px 7px;
-    }
-
-    .h-stats {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--brand);
-    }
-
-    .h-actions {
-      display: flex;
-      gap: 6px;
-      justify-content: flex-end;
-      margin-top: 2px;
-    }
-
-    .status-toast {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 8px 15px;
-      border-radius: 999px;
+    .history-date {
       font-size: 12px;
+      font-weight: 400;
+      color: #6b7280;
+    }
+
+    .history-meta {
+      font-size: 13.5px;
       font-weight: 600;
-      z-index: 90;
-      display: none;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .history-stats {
+      font-size: 13px;
+      font-weight: 400;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .history-item-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 0.7fr;
+      gap: 6px;
+    }
+
+    .h-btn {
+      height: 33px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #0f172a;
+    }
+
+    .h-btn.primary {
+      background: var(--green-tint);
+      border-color: #86efac;
+      color: var(--green-dark);
+    }
+
+    .h-btn.del {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--red);
+    }
+
+    .history-footer-clean {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .history-hint-text {
+      font-size: 12px;
+      font-weight: 400;
+      color: #6b7280;
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       max-width: 92vw;
       text-align: center;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
-    .status-toast.show {
-      display: block;
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= PRINT / PDF VIEW ================= */
+    #printSheet {
+      display: none;
+    }
+
+    @media print {
+      body > *:not(#printSheet) {
+        display: none !important;
+      }
+      #printSheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 10mm;
+        font-family: "Times New Roman", Times, serif;
+        font-size: 13pt;
+        font-weight: 400;
+      }
+      .p-header {
+        text-align: center;
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .p-header h1 {
+        margin: 0 0 4px 0;
+        font-size: 17pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .p-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 16px;
+        margin-bottom: 12px;
+        font-size: 12pt;
+        font-weight: 400;
+      }
+      .p-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+        page-break-inside: auto;
+      }
+      .p-table tr {
+        page-break-inside: avoid;
+      }
+      .p-table th, .p-table td {
+        border: 1px solid #333;
+        padding: 6px 8px;
+        text-align: center;
+        font-weight: 700;
+      }
+      .p-table th {
+        background: #f3f4f6 !important;
+        font-weight: 700;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .p-totals {
+        border: 1.5px solid #000;
+        padding: 10px;
+        margin-bottom: 16px;
+        font-size: 13pt;
+        font-weight: 400;
+      }
+      .p-totals .p-total-highlight {
+        font-weight: 700;
+      }
+      .p-signs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        text-align: center;
+        margin-top: 24px;
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header 2 dòng hiện đại -->
-  <header class="topbar">
-    <div class="topbar-row-1">
-      <span class="brand-logo" aria-hidden="true">⚖️</span>
-      <span class="brand-title">CÂN &amp; TÍNH TIỀN NÔNG SẢN</span>
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 7h14"/>
+            <path d="M5 7l-3 6h6l-3-6z"/>
+            <path d="M19 7l-3 6h6l-3-6z"/>
+            <path d="M8 21h8"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">CÂN &amp; TÍNH TIỀN NÔNG SẢN</h1>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="nav-btn" id="btnOpenSettings">Cài đặt</button>
+        <button type="button" class="nav-btn" id="btnOpenHistory">Lịch sử (0)</button>
+        <button type="button" class="nav-btn pdf" id="btnExportPdf">Xuất PDF</button>
+        <button type="button" class="nav-btn danger" id="btnNewSession">Mới</button>
+      </div>
     </div>
-    <nav class="topbar-row-2" aria-label="Chức năng chính">
-      <button type="button" class="top-btn" onclick="openSettings()">Cài đặt</button>
-      <button type="button" class="top-btn" onclick="openHistory()">Lịch sử (<span id="histCountBadge">0</span>)</button>
-      <button type="button" class="top-btn pdf" onclick="downloadPDF()">Xuất PDF</button>
-      <button type="button" class="top-btn new" onclick="confirmNewSheet()">Mới</button>
-    </nav>
   </header>
 
-  <main class="wrap">
-    <!-- Banner thông báo khi đang Tạm dừng -->
-    <div class="paused-banner" id="pausedBanner">
-      <div class="paused-banner-text">
-        ⏸ Phiếu cân này đang <strong>TẠM DỪNG</strong> (đã lưu an toàn vào Lịch sử). Bấm <strong>Tiếp tục cân</strong> để mở khóa nhập tiếp hoặc <strong>Mở phiếu mới</strong> cho người khác.
-      </div>
-      <div class="paused-banner-actions">
-        <button type="button" class="small-btn" onclick="confirmNewSheet()">Mở phiếu mới</button>
-        <button type="button" class="top-btn" style="background:#15803d;padding:7px 11px;font-size:12px;" onclick="resumeCurrentSession()">▶ Tiếp tục cân</button>
-      </div>
-    </div>
-
-    <!-- Khung nhập nhanh -->
-    <section class="card">
-      <div class="meta-strip">
-        <div>
-          Lần cân: <strong id="nextStt">#1</strong> • <span id="lblProduct">Lúa tươi</span>
-          <span class="status-badge open" id="sessionStatusBadge">Đang cân</span>
-        </div>
-        <div>Giá: <strong id="lblPrice">7.500 đ/kg</strong></div>
-        <div class="meta-farmer-pill" id="metaFarmerPill"></div>
-        <div class="meta-note-pill" id="metaNotePill"></div>
-      </div>
-
-      <!-- Hàng nhập liệu gộp 1 ô hiển thị số cân + nút Thêm -->
-      <div class="input-bar">
-        <div class="box-val active">
-          <span class="box-label">Số cân đang chọn</span>
-          <input type="text" id="weightDisplay" class="box-input" readonly inputmode="none" value="50 kg" />
+  <!-- MAIN WORKSPACE -->
+  <main class="main-wrap">
+    <!-- LEFT COLUMN: QUICK WEIGHING -->
+    <section class="col-left">
+      <div class="card">
+        <!-- 1-LINE TOP META BAR -->
+        <div class="meta-one-line">
+          <button type="button" class="meta-pill meta-crop" id="btnQuickCrop" title="Sửa loại nông sản">
+            <span>🌾</span><span id="metaCropText">Lúa tươi</span>
+          </button>
+          <button type="button" class="meta-pill meta-farmer" id="btnQuickFarmer" title="Sửa tên bà con">
+            <span>👤</span><span id="metaFarmerText">Bà con</span>
+          </button>
+          <button type="button" class="meta-pill meta-price" id="btnQuickPrice" title="Sửa đơn giá">
+            <span id="metaPriceText">7.500đ/kg</span>
+          </button>
+          <span class="status-badge status-active" id="sessionStatusBadge">Đang cân</span>
         </div>
 
-        <button type="button" class="add-btn" id="btnAddEntry" onclick="saveEntry()">+ THÊM</button>
-      </div>
+        <!-- SELECTED WEIGHT + ADD BUTTON -->
+        <div class="weight-action-row">
+          <div class="weight-display-box">
+            <div class="weight-display-label">SỐ CÂN ĐANG CHỌN</div>
+            <div class="weight-display-value" id="selectedWeightDisplay">50 kg</div>
+          </div>
+          <button type="button" class="btn-add-weight" id="btnAddEntry">+ THÊM</button>
+        </div>
 
-      <!-- Dãy chọn nhanh Ký -->
-      <div class="quick-block">
-        <div class="quick-head">
-          <span>CHỌN NHANH KÝ (<span id="kgWindowText">46 - 55 kg</span>)</span>
-          <span>Mức cài: <span id="kgBoundsText">1 - 200</span></span>
+        <!-- QUICK KG SELECTOR -->
+        <div class="selector-section">
+          <div class="selector-header">
+            <span>CHỌN NHANH KÝ (<span id="kgWindowText">46 - 55 kg</span>)</span>
+            <span class="selector-hint">Mức cài: <span id="kgBoundsText">1 - 200</span></span>
+          </div>
+          <div class="selector-track">
+            <button type="button" class="step-arrow" id="btnKgPrev" aria-label="Trang ký trước">&lt;</button>
+            <div class="grid-viewport">
+              <div class="num-grid" id="kgGrid"></div>
+            </div>
+            <button type="button" class="step-arrow" id="btnKgNext" aria-label="Trang ký sau">&gt;</button>
+          </div>
         </div>
-        <div class="quick-pager">
-          <button type="button" class="arrow-btn" id="btnKgPrev" aria-label="Lùi khoảng ký" onclick="shiftKgWindow(-10)">&lt;</button>
-          <div class="num-grid" id="kgGrid"></div>
-          <button type="button" class="arrow-btn" id="btnKgNext" aria-label="Tăng khoảng ký" onclick="shiftKgWindow(10)">&gt;</button>
-        </div>
-      </div>
 
-      <!-- Dãy chọn nhanh Gam -->
-      <div class="quick-block">
-        <div class="quick-head">
-          <span>CHỌN NHANH GAM (<span id="gramWindowText">0g - 450g</span>)</span>
-          <span>Bước nhảy: <span id="gramStepText">50g</span></span>
-        </div>
-        <div class="quick-pager">
-          <button type="button" class="arrow-btn" id="btnGramPrev" aria-label="Lùi khoảng gam" onclick="shiftGramWindow(-1)">&lt;</button>
-          <div class="num-grid" id="gramGrid"></div>
-          <button type="button" class="arrow-btn" id="btnGramNext" aria-label="Tăng khoảng gam" onclick="shiftGramWindow(1)">&gt;</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bảng tổng kết 4 ô -->
-    <section class="card">
-      <div class="stats">
-        <div class="stat-item">
-          <div class="t">Đã cân</div>
-          <div class="v" id="stCount">0 lần</div>
-        </div>
-        <div class="stat-item">
-          <div class="t">Tổng số ký</div>
-          <div class="v" id="stKg">0 kg</div>
-        </div>
-        <div class="stat-item">
-          <div class="t">Quy ra <span id="stUnit">kg</span></div>
-          <div class="v" id="stConv">0</div>
-        </div>
-        <div class="stat-item money">
-          <div class="t">Thành tiền</div>
-          <div class="v" id="stMoney">0 đ</div>
+        <!-- QUICK GRAM SELECTOR -->
+        <div class="selector-section">
+          <div class="selector-header">
+            <span>CHỌN NHANH GAM (<span id="gramWindowText">0g - 800g</span>)</span>
+            <span class="selector-hint">Bước nhảy: <span id="gramStepText">200g</span></span>
+          </div>
+          <div class="selector-track">
+            <button type="button" class="step-arrow" id="btnGramPrev" aria-label="Trang gam trước">&lt;</button>
+            <div class="grid-viewport">
+              <div class="num-grid" id="gramGrid"></div>
+            </div>
+            <button type="button" class="step-arrow" id="btnGramNext" aria-label="Trang gam sau">&gt;</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Sổ cân theo từng Đợt cân thứ 1, 2, 3... & Quản lý phiên -->
-    <section class="card">
-      <div class="table-top">
-        <div>
-          <h3>Sổ cân theo từng đợt cân thứ 1, 2, 3...</h3>
-          <div class="hint-text">Chạm vào số cân bất kỳ để sửa • Chỉ ghi lịch sử chỉnh sửa sau khi đã bấm Kết thúc</div>
-        </div>
-        <div class="session-controls-row" id="sessionControlsRow">
-          <button type="button" class="small-btn pause-inline" id="inlinePauseBtn" onclick="handlePauseClick()">⏸ Tạm dừng</button>
-          <button type="button" class="small-btn finish-inline" id="inlineFinishBtn" onclick="openFinishModal()">✓ Kết thúc</button>
-          <button type="button" class="small-btn" id="inlineUndoBtn" onclick="undoLast()">↩ Xóa gần nhất</button>
+    <!-- RIGHT COLUMN: SUMMARY + LEDGER -->
+    <section class="col-right">
+      <div class="card">
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">Đã cân</div>
+            <div class="stat-value" id="statCount">0 lần</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tổng số ký</div>
+            <div class="stat-value" id="statTotalKg">0 kg</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Quy ra <span id="statUnitLabel">kg</span></div>
+            <div class="stat-value" id="statConverted">0 kg</div>
+          </div>
+          <div class="stat-box money">
+            <div class="stat-label">Thành tiền</div>
+            <div class="stat-value" id="statTotalMoney">0 đ</div>
+          </div>
         </div>
       </div>
-      <div class="blocks-wrap" id="blocksWrap"></div>
 
-      <div class="audit-box" id="auditBox" style="display:none;">
-        <div class="audit-head">
-          <span>Lịch sử thay đổi sau khi kết thúc (<span id="auditCount">0</span>)</span>
+      <div class="card">
+        <h2 class="ledger-title">Sổ cân theo từng đợt cân thứ 1, 2, 3...</h2>
+        <p class="ledger-sub">Chạm vào số cân bất kỳ để sửa • Chỉ ghi lịch sử chỉnh sửa sau khi đã bấm Kết thúc</p>
+
+        <div class="ledger-actions">
+          <button type="button" class="act-btn act-pause" id="btnTogglePause">⏸ Tạm dừng</button>
+          <button type="button" class="act-btn act-finish" id="btnFinishSession">✓ Kết thúc</button>
+          <button type="button" class="act-btn act-undo" id="btnUndoLast">↩ Xóa gần nhất</button>
         </div>
-        <ul class="audit-list" id="auditList"></ul>
+
+        <div id="blocksWrap"></div>
+        <div id="auditWrap"></div>
       </div>
     </section>
   </main>
 
-  <!-- Modal Tạm dừng cân -->
-  <div class="modal-backdrop" id="pauseModal">
-    <div class="modal-box">
+  <!-- ================= MODAL: QUICK CROP ================= -->
+  <div class="modal-backdrop" id="quickCropModal">
+    <div class="modal-card">
       <div class="modal-head">
-        <h3>⏸ Tạm dừng phiếu cân hiện tại</h3>
-        <button type="button" class="small-btn" onclick="closePauseModal()">✕</button>
+        <h3 class="modal-title">🌾 Chọn / Sửa loại nông sản</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="quickCropModal">✕</button>
       </div>
-      <div class="summary-card blue" id="pauseSummaryText"></div>
-      <div class="form-grid">
-        <div class="form-field full">
-          <label for="pauseFarmerInput">Tên bà con / nông dân</label>
-          <input type="text" id="pauseFarmerInput" placeholder="VD: Chú Ba, Cô Tư..." />
-        </div>
-        <div class="form-field full">
-          <label for="pauseNoteInput">Ghi chú để dễ nhớ khi mở lại cân tiếp</label>
-          <input type="text" id="pauseNoteInput" placeholder="VD: Nghỉ trưa, hoặc đang cân dở ruộng đầu kênh..." />
-        </div>
+      <div class="form-group">
+        <label class="form-label" for="quickCropInput">Tên loại nông sản</label>
+        <input type="text" class="form-control" id="quickCropInput" placeholder="VD: Lúa tươi, Sầu riêng..." />
+        <div class="preset-chips" id="cropPresetChips"></div>
       </div>
-      <p style="font-size:12px; color:#475569; margin:8px 0 0;">
-        Phiếu sẽ được lưu ngay vào <strong>Lịch sử</strong> với nhãn <strong>Tạm dừng</strong>. Bạn có thể ở lại màn hình khóa tạm hoặc mở phiếu mới để cân cho người khác.
-      </p>
-      <div class="modal-foot">
-        <button type="button" class="small-btn" onclick="closePauseModal()">Hủy</button>
-        <div class="modal-foot-right">
-          <button type="button" class="top-btn" style="background:#2563eb;padding:7px 11px;font-size:12px;" onclick="confirmPauseSession(false)">Ở lại màn hình tạm dừng</button>
-          <button type="button" class="top-btn" style="background:var(--brand-primary);padding:7px 11px;font-size:12px;" onclick="confirmPauseSession(true)">Mở phiếu mới cho người khác</button>
-        </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="quickCropModal">Hủy</button>
+        <button type="button" class="btn-primary" id="btnSaveQuickCrop">Lưu nông sản</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Kết thúc ngày cân -->
-  <div class="modal-backdrop" id="finishModal">
-    <div class="modal-box">
+  <!-- ================= MODAL: QUICK FARMER ================= -->
+  <div class="modal-backdrop" id="quickFarmerModal">
+    <div class="modal-card">
       <div class="modal-head">
-        <h3>Kết thúc &amp; Chốt sổ ngày cân</h3>
-        <button type="button" class="small-btn" onclick="closeFinishModal()">✕</button>
+        <h3 class="modal-title">👤 Thông tin bà con / chủ ruộng</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="quickFarmerModal">✕</button>
       </div>
-      <div class="summary-card" id="finishSummaryText"></div>
-      <div class="form-grid">
-        <div class="form-field full">
-          <label for="finishFarmerInput">Tên bà con / nông dân</label>
-          <input type="text" id="finishFarmerInput" placeholder="VD: Chú Ba, Anh Năm..." />
-        </div>
-        <div class="form-field full">
-          <label for="finishNoteInput">Ghi chú cho phiếu cân này (loại lúa, thửa ruộng...)</label>
-          <input type="text" id="finishNoteInput" placeholder="VD: Cân lúa OM18 - ruộng đầu kênh" />
-        </div>
+      <div class="form-group">
+        <label class="form-label" for="quickFarmerInput">Tên bà con / nông dân</label>
+        <input type="text" class="form-control" id="quickFarmerInput" placeholder="VD: Chú Ba, Anh Tư..." />
       </div>
-      <p style="font-size:12px; color:#475569; margin:8px 0 0;">
-        Sau khi bấm <strong>Kết thúc</strong>, phiếu được chốt và lưu vào Lịch sử. Mọi thao tác thêm, sửa hoặc xóa phát sinh sau thời điểm này sẽ được ghi nhận minh bạch vào lịch sử của phiếu.
-      </p>
-      <div class="modal-foot">
-        <button type="button" class="small-btn" onclick="closeFinishModal()">Quay lại cân tiếp</button>
-        <div class="modal-foot-right">
-          <button type="button" class="top-btn" style="background:var(--brand-primary);padding:7px 11px;font-size:12px;" onclick="confirmFinishSession(false)">Kết thúc &amp; Ở lại xem</button>
-          <button type="button" class="top-btn" style="background:#d97706;padding:7px 11px;font-size:12px;" onclick="confirmFinishSession(true)">Kết thúc &amp; Tạo phiếu mới</button>
-        </div>
+      <div class="form-group">
+        <label class="form-label" for="quickNoteInput">Ghi chú phiếu cân (tùy chọn)</label>
+        <input type="text" class="form-control" id="quickNoteInput" placeholder="VD: Ruộng đầu kênh, ghe số 2..." />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="quickFarmerModal">Hủy</button>
+        <button type="button" class="btn-primary" id="btnSaveQuickFarmer">Lưu thông tin</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Sửa giá trị lần cân -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal-box">
+  <!-- ================= MODAL: QUICK PRICE ================= -->
+  <div class="modal-backdrop" id="quickPriceModal">
+    <div class="modal-card">
       <div class="modal-head">
-        <h3 id="editTitle">Sửa số cân</h3>
-        <button type="button" class="small-btn" onclick="closeEditModal()">✕</button>
+        <h3 class="modal-title">💰 Chỉnh nhanh đơn giá</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="quickPriceModal">✕</button>
       </div>
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="editKg">Số ký (kg)</label>
-          <input type="number" id="editKg" min="0" step="1" />
+      <div class="form-grid-2">
+        <div>
+          <label class="form-label" for="quickPriceInput">Đơn giá (VNĐ)</label>
+          <input type="number" inputmode="numeric" class="form-control" id="quickPriceInput" min="0" step="50" />
         </div>
-        <div class="form-field">
-          <label for="editGram">Số gam (g)</label>
-          <input type="number" id="editGram" min="0" max="999" step="1" />
-        </div>
-        <div class="form-field full">
-          <label for="editDecimal">Hoặc gõ nhanh số ký lẻ (VD: 56,1 hoặc 59,15)</label>
-          <input type="text" id="editDecimal" placeholder="VD: 56,1" oninput="syncFromDecimalInput()" />
-        </div>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="top-btn new" style="padding:7px 11px;font-size:12px;" onclick="deleteEditingItem()">Xóa lần này</button>
-        <div class="modal-foot-right">
-          <button type="button" class="small-btn" onclick="closeEditModal()">Hủy</button>
-          <button type="button" class="top-btn" style="background:var(--brand-primary);padding:7px 13px;font-size:12px;" onclick="saveEditedItem()">Lưu lại</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Lịch sử các ngày cân -->
-  <div class="modal-backdrop" id="historyModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Lịch sử các ngày cân</h3>
-        <button type="button" class="small-btn" onclick="closeHistory()">✕</button>
-      </div>
-      <div class="history-filter-bar">
-        <button type="button" class="filter-chip active" id="chipAll" onclick="setHistoryFilter('all')">Tất cả</button>
-        <button type="button" class="filter-chip" id="chipPaused" onclick="setHistoryFilter('paused')">⏸ Tạm dừng</button>
-        <button type="button" class="filter-chip" id="chipFinished" onclick="setHistoryFilter('finished')">✓ Đã kết thúc</button>
-      </div>
-      <input type="text" id="historySearchInput" class="history-search" placeholder="Tìm theo ngày, ghi chú, tên nông dân, loại nông sản..." oninput="renderHistoryList()" />
-      <div class="history-list" id="historyList"></div>
-      <div class="modal-foot">
-        <span style="font-size:11px;color:#64748b;">Phiếu Tạm dừng có thể bấm Tiếp tục cân ngay</span>
-        <div class="modal-foot-right">
-          <button type="button" class="small-btn" onclick="closeHistory()">Đóng</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Xác nhận tạo phiếu mới khi đang cân dở -->
-  <div class="modal-backdrop" id="newConfirmModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Tạo phiếu cân mới</h3>
-        <button type="button" class="small-btn" onclick="closeNewConfirm()">✕</button>
-      </div>
-      <p style="font-size:13px; margin:0 0 8px; color:#334155;">
-        Phiếu cân hiện tại đang cân dở. Bạn muốn <strong>Tạm dừng</strong> (để lát cân tiếp), <strong>Kết thúc</strong> (chốt sổ), hay bỏ qua?
-      </p>
-      <div class="form-field full" style="margin-bottom:8px;">
-        <label for="newModalNote">Ghi chú phiếu hiện tại</label>
-        <input type="text" id="newModalNote" placeholder="VD: Cân lúa của chú Ba" />
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="top-btn new" style="padding:7px 10px;font-size:11.5px;" onclick="discardAndCreateNew()">Bỏ qua &amp; Tạo mới</button>
-        <div class="modal-foot-right">
-          <button type="button" class="small-btn" onclick="closeNewConfirm()">Hủy</button>
-          <button type="button" class="top-btn" style="background:#2563eb;padding:7px 10px;font-size:11.5px;" onclick="pauseAndCreateNew()">⏸ Tạm dừng &amp; Mới</button>
-          <button type="button" class="top-btn" style="background:var(--brand-primary);padding:7px 10px;font-size:11.5px;" onclick="finishAndCreateNew()">✓ Kết thúc &amp; Mới</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Cài đặt -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Cài đặt cân &amp; tính tiền</h3>
-        <button type="button" class="small-btn" onclick="closeSettings()">✕</button>
-      </div>
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="sMinKg">Ký thấp nhất</label>
-          <input type="number" id="sMinKg" min="0" />
-        </div>
-        <div class="form-field">
-          <label for="sMaxKg">Ký cao nhất</label>
-          <input type="number" id="sMaxKg" min="1" />
-        </div>
-        <div class="form-field">
-          <label for="sMinGram">Gam thấp nhất (g)</label>
-          <input type="number" id="sMinGram" min="0" max="990" step="10" />
-        </div>
-        <div class="form-field">
-          <label for="sMaxGram">Gam cao nhất (g)</label>
-          <input type="number" id="sMaxGram" min="0" max="990" step="10" />
-        </div>
-        <div class="form-field">
-          <label for="sGramStep">Bước nhảy gam (g)</label>
-          <input type="number" id="sGramStep" min="10" max="500" step="10" />
-        </div>
-        <div class="form-field">
-          <label for="sBatch">Số lần mỗi dãy cộng</label>
-          <input type="number" id="sBatch" min="2" max="20" />
-        </div>
-        <div class="form-field">
-          <label for="sUnit">Đơn vị tính tiền</label>
-          <select id="sUnit">
+        <div>
+          <label class="form-label" for="quickUnitSelect">Đơn vị tính tiền</label>
+          <select class="form-control" id="quickUnitSelect">
             <option value="kg">Kilôgam (kg)</option>
             <option value="yen">Yến (10 kg)</option>
             <option value="gia">Giạ (20 kg)</option>
@@ -1328,1338 +1359,1670 @@
             <option value="tan">Tấn (1.000 kg)</option>
           </select>
         </div>
-        <div class="form-field">
-          <label for="sPrice">Giá bán (VNĐ)</label>
-          <input type="number" id="sPrice" min="0" step="100" />
-        </div>
-        <div class="form-field">
-          <label for="sProduct">Loại nông sản</label>
-          <input type="text" id="sProduct" />
-        </div>
-        <div class="form-field">
-          <label for="sFarmer">Tên bà con / nông dân</label>
-          <input type="text" id="sFarmer" placeholder="Tùy chọn" />
-        </div>
-        <div class="form-field full">
-          <label for="sNote">Ghi chú ngày cân</label>
-          <input type="text" id="sNote" placeholder="VD: Cân lúa của chú Ba - ruộng đầu kênh" />
-        </div>
       </div>
-      <div class="modal-foot">
-        <div></div>
-        <div class="modal-foot-right">
-          <button type="button" class="small-btn" onclick="closeSettings()">Hủy</button>
-          <button type="button" class="top-btn" style="background:var(--brand-primary);padding:7px 13px;font-size:12px;" onclick="applySettings()">Lưu cài đặt</button>
-        </div>
+      <div class="quick-delta-row">
+        <button type="button" class="delta-btn" data-price-delta="-500">-500đ</button>
+        <button type="button" class="delta-btn" data-price-delta="-100">-100đ</button>
+        <button type="button" class="delta-btn" data-price-delta="100">+100đ</button>
+        <button type="button" class="delta-btn" data-price-delta="500">+500đ</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="quickPriceModal">Hủy</button>
+        <button type="button" class="btn-primary" id="btnSaveQuickPrice">Lưu đơn giá</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Xác nhận hành động nội bộ -->
-  <div class="modal-backdrop" id="confirmDialogModal">
-    <div class="modal-box" style="max-width:400px;">
+  <!-- ================= MODAL: EDIT SINGLE ENTRY ================= -->
+  <div class="modal-backdrop" id="editEntryModal">
+    <div class="modal-card">
       <div class="modal-head">
-        <h3 id="confirmDialogTitle">Xác nhận</h3>
-        <button type="button" class="small-btn" onclick="closeConfirmDialog(false)">✕</button>
+        <h3 class="modal-title" id="editEntryTitle">Sửa lần cân #1</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="editEntryModal">✕</button>
       </div>
-      <p id="confirmDialogMessage" style="font-size:13px; color:#334155; margin:0 0 12px; line-height:1.45;"></p>
-      <div class="modal-foot">
-        <div></div>
-        <div class="modal-foot-right">
-          <button type="button" class="small-btn" onclick="closeConfirmDialog(false)">Hủy</button>
-          <button type="button" class="top-btn new" id="confirmDialogOkBtn" style="padding:7px 14px;font-size:12px;" onclick="closeConfirmDialog(true)">Đồng ý</button>
+      <div class="form-grid-2">
+        <div>
+          <label class="form-label" for="editEntryKg">Số ký (kg)</label>
+          <input type="number" inputmode="numeric" class="form-control" id="editEntryKg" min="0" max="999" />
+        </div>
+        <div>
+          <label class="form-label" for="editEntryGram">Số gam (g)</label>
+          <input type="number" inputmode="numeric" class="form-control" id="editEntryGram" min="0" max="950" step="50" />
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn-danger" id="btnDeleteEntry">Xóa lần này</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" data-close-modal="editEntryModal">Hủy</button>
+          <button type="button" class="btn-primary" id="btnSaveEntryEdit">Cập nhật</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="status-toast" id="toast"></div>
+  <!-- ================= MODAL: SETTINGS ================= -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">⚙️ Cài đặt bảng cân</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="settingsModal">✕</button>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="form-label" for="cfgMinKg">Ký thấp nhất (kg)</label>
+          <input type="number" inputmode="numeric" class="form-control" id="cfgMinKg" min="0" max="500" />
+        </div>
+        <div>
+          <label class="form-label" for="cfgMaxKg">Ký cao nhất (kg)</label>
+          <input type="number" inputmode="numeric" class="form-control" id="cfgMaxKg" min="1" max="999" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="form-label" for="cfgMinGram">Gam thấp nhất (g)</label>
+          <input type="number" inputmode="numeric" class="form-control" id="cfgMinGram" min="0" max="900" step="50" />
+        </div>
+        <div>
+          <label class="form-label" for="cfgMaxGram">Gam cao nhất (g)</label>
+          <input type="number" inputmode="numeric" class="form-control" id="cfgMaxGram" min="200" max="950" step="50" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="form-label" for="cfgGramStep">Bước nhảy gam (g)</label>
+          <select class="form-control" id="cfgGramStep">
+            <option value="50">50g (0g, 50g, 100g...)</option>
+            <option value="100">100g (0g, 100g, 200g...)</option>
+            <option value="200" selected>200g (0g, 200g, 400g...)</option>
+            <option value="250">250g (0g, 250g, 500g...)</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="cfgBatchSize">Số lần mỗi cột</label>
+          <input type="number" inputmode="numeric" class="form-control" id="cfgBatchSize" min="1" max="20" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="form-label" for="cfgUnit">Đơn vị tính tiền</label>
+          <select class="form-control" id="cfgUnit">
+            <option value="kg">Kilôgam (kg)</option>
+            <option value="yen">Yến (10 kg)</option>
+            <option value="gia">Giạ (20 kg)</option>
+            <option value="ta">Tạ (100 kg)</option>
+            <option value="tan">Tấn (1.000 kg)</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="cfgPrice">Giá bán (VNĐ)</label>
+          <input type="number" inputmode="numeric" class="form-control" id="cfgPrice" min="0" step="50" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="form-label" for="cfgCrop">Loại nông sản</label>
+          <input type="text" class="form-control" id="cfgCrop" />
+        </div>
+        <div>
+          <label class="form-label" for="cfgFarmer">Tên bà con / nông dân</label>
+          <input type="text" class="form-control" id="cfgFarmer" placeholder="Tùy chọn" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="cfgNote">Ghi chú ngày cân</label>
+        <input type="text" class="form-control" id="cfgNote" placeholder="VD: Cân lúa của chú Ba - ruộng đầu kênh" />
+      </div>
+
+      <!-- TEXT-ONLY BACKUP CARD -->
+      <div class="backup-card-box">
+        <div class="backup-card-top">
+          <div class="backup-card-title">💾 Sao lưu &amp; Chép dữ liệu sang máy khác</div>
+          <button type="button" class="btn-expand-backup" id="btnOpenBackupFromSettings">Mở rộng</button>
+        </div>
+        <p class="backup-card-desc">Chép nhanh toàn bộ phiếu cân hiện tại, lịch sử và cài đặt thành một đoạn mã gọn nhẹ để gửi qua Zalo/Tin nhắn sang điện thoại khác.</p>
+        <div class="backup-btn-pair">
+          <button type="button" class="btn-blue" id="btnCopyCodeFromSettings">📋 Chép mã gửi Zalo</button>
+          <button type="button" class="btn-secondary" id="btnPasteCodeFromSettings">📥 Dán mã từ máy khác</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="settingsModal">Hủy</button>
+        <button type="button" class="btn-primary" id="btnSaveSettings">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: TEXT BACKUP & RESTORE ================= -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">💾 Sao lưu &amp; Chép dữ liệu</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="backupModal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px;">
+          <label class="form-label" style="margin:0;">1. Mã sao lưu của máy này</label>
+          <button type="button" class="btn-blue" style="height:32px;font-size:12.5px;padding:0 10px;" id="btnCopyBackupCode">📋 Chép mã gửi Zalo</button>
+        </div>
+        <textarea class="form-control" id="backupExportText" rows="3" readonly></textarea>
+      </div>
+
+      <div class="form-group" style="margin-top:12px;padding-top:12px;border-top:1px dashed #d1d5db;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px;">
+          <label class="form-label" for="backupImportText" style="margin:0;">2. Dán mã nhận từ máy khác</label>
+          <button type="button" class="btn-secondary" style="height:32px;font-size:12.5px;padding:0 10px;" id="btnPasteFromClipboard">📋 Dán từ bộ nhớ tạm</button>
+        </div>
+        <textarea class="form-control" id="backupImportText" rows="3" placeholder="Dán đoạn mã bắt đầu bằng CNS_BK1:... vào đây"></textarea>
+      </div>
+
+      <div class="backup-btn-pair" style="margin-top:10px;">
+        <button type="button" class="btn-primary" id="btnMergeBackup">➕ Gộp thêm vào lịch sử</button>
+        <button type="button" class="btn-blue" id="btnOverwriteBackup">♻ Khôi phục (Ghi đè)</button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" style="width:100%;" data-close-modal="backupModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: HISTORY ================= -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Lịch sử các ngày cân</h3>
+        <div class="history-head-right">
+          <button type="button" class="btn-history-backup" id="btnOpenBackupFromHistory">💾 Sao lưu</button>
+          <button type="button" class="icon-close-btn" data-close-modal="historyModal">✕</button>
+        </div>
+      </div>
+
+      <div class="filter-tabs-3">
+        <button type="button" class="filter-tab active" data-hfilter="all">Tất cả</button>
+        <button type="button" class="filter-tab" data-hfilter="paused">⏸ Tạm dừng</button>
+        <button type="button" class="filter-tab" data-hfilter="finished">✓ Đã kết thúc</button>
+      </div>
+
+      <div class="form-group">
+        <input type="search" class="form-control" id="historySearchInput" placeholder="Tìm ngày, tên bà con, loại nông sản..." />
+      </div>
+
+      <div id="historyListWrap"></div>
+
+      <div class="history-footer-clean">
+        <div class="history-hint-text">Phiếu Tạm dừng có thể bấm Tiếp tục cân ngay</div>
+        <button type="button" class="btn-secondary" style="width:100%;" data-close-modal="historyModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CONFIRM DIALOG ================= -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card" style="max-width:390px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="confirmTitle">Xác nhận</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="confirmModal">✕</button>
+      </div>
+      <p id="confirmMessage" style="margin:0 0 14px 0;color:#374151;font-size:14.5px;font-weight:400;"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirmModal">Hủy</button>
+        <button type="button" class="btn-primary" id="btnConfirmOk">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- PRINT SHEET -->
+  <div id="printSheet"></div>
 
   <script>
-    const KEY_ACTIVE = "can_nong_san_active_v20";
-    const KEY_HISTORY = "can_nong_san_history_v20";
+    (function () {
+      "use strict";
 
-    const UNITS = {
-      kg: { label: "kg", factor: 1 },
-      yen: { label: "yến", factor: 10 },
-      gia: { label: "giạ", factor: 20 },
-      ta: { label: "tạ", factor: 100 },
-      tan: { label: "tấn", factor: 1000 }
-    };
+      /* ================= SAFE STORAGE (OFFLINE, PRIVATE MODE & WINDOW.NAME FALLBACK) ================= */
+      const STORAGE_KEY = "cns_app_state_v6";
+      let memoryFallback = null;
 
-    function getLocalDateKey(dateObj) {
-      const d = dateObj || new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function formatDisplayDateTime(isoStr) {
-      const d = isoStr ? new Date(isoStr) : new Date();
-      if (Number.isNaN(d.getTime())) return new Date().toLocaleString("vi-VN");
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      const mon = String(d.getMonth() + 1).padStart(2, "0");
-      const yr = d.getFullYear();
-      return `${hh}:${mm} - ${day}/${mon}/${yr}`;
-    }
-
-    function formatTimeWithSeconds(dateObj) {
-      const d = dateObj || new Date();
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      const ss = String(d.getSeconds()).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      const mon = String(d.getMonth() + 1).padStart(2, "0");
-      const yr = d.getFullYear();
-      return `${hh}:${mm}:${ss} ${day}/${mon}/${yr}`;
-    }
-
-    let app = {
-      sessionId: "sess_" + Date.now(),
-      sessionDateKey: getLocalDateKey(new Date()),
-      sessionCreatedAt: new Date().toISOString(),
-      pausedAt: null,
-      finishedAt: null,
-      status: "open",
-      isFinished: false,
-      note: "",
-      kg: 50,
-      gram: 0,
-      kgStart: 46,
-      gramOffset: 0,
-      cfg: {
-        minKg: 1,
-        maxKg: 200,
-        minGram: 50,
-        maxGram: 950,
-        gramStep: 50,
-        batchSize: 5,
-        unit: "kg",
-        price: 7500,
-        product: "Lúa tươi",
-        farmer: ""
-      },
-      items: [],
-      editLogs: []
-    };
-
-    let editingIndex = null;
-    let historyFilter = "all";
-    let confirmCallback = null;
-
-    function openConfirmDialog(title, message, okLabel, okBgColor, onConfirm) {
-      document.getElementById("confirmDialogTitle").textContent = title || "Xác nhận";
-      document.getElementById("confirmDialogMessage").textContent = message || "";
-      const okBtn = document.getElementById("confirmDialogOkBtn");
-      okBtn.textContent = okLabel || "Đồng ý";
-      okBtn.style.background = okBgColor || "#b91c1c";
-      confirmCallback = typeof onConfirm === "function" ? onConfirm : null;
-      document.getElementById("confirmDialogModal").classList.add("open");
-    }
-
-    function closeConfirmDialog(accepted) {
-      document.getElementById("confirmDialogModal").classList.remove("open");
-      const cb = confirmCallback;
-      confirmCallback = null;
-      if (accepted && cb) {
-        cb();
+      function readStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {
+          /* Ignore localStorage restrictions */
+        }
+        try {
+          if (window.name && window.name.startsWith("CNS_STATE:")) {
+            return JSON.parse(window.name.slice("CNS_STATE:".length));
+          }
+        } catch (e) {
+          /* Ignore window.name error */
+        }
+        return memoryFallback ? JSON.parse(memoryFallback) : null;
       }
-    }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    function getHistoryList() {
-      try {
-        const raw = localStorage.getItem(KEY_HISTORY);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
+      function writeStorage(obj) {
+        const serialized = JSON.stringify(obj);
+        memoryFallback = serialized;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+        } catch (e) {
+          /* Ignore quota/private mode error */
+        }
+        try {
+          window.name = "CNS_STATE:" + serialized;
+        } catch (e) {
+          /* Ignore window.name error */
+        }
       }
-    }
 
-    function saveHistoryList(list) {
-      try {
-        localStorage.setItem(KEY_HISTORY, JSON.stringify(list));
-      } catch (e) {}
-    }
+      /* ================= GENERATE APP ICON PNG ================= */
+      function generateAppIcons() {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
 
-    function buildRecordFromData(sourceData, overrideStatus) {
-      const cfgCopy = { ...app.cfg, ...(sourceData.cfg || {}) };
-      const itemsCopy = Array.isArray(sourceData.items)
-        ? sourceData.items.map(x => ({ kg: Number(x.kg) || 0, gram: Number(x.gram) || 0 }))
-        : [];
-      const logsCopy = Array.isArray(sourceData.editLogs)
-        ? sourceData.editLogs.map(l => ({ time: l.time || "", action: l.action || "" }))
-        : [];
-
-      const u = UNITS[cfgCopy.unit] || UNITS.kg;
-      let totalGrams = 0;
-      itemsCopy.forEach(it => {
-        totalGrams += (it.kg || 0) * 1000 + (it.gram || 0);
-      });
-      const totalKg = totalGrams / 1000;
-      const conv = totalKg / u.factor;
-      const money = conv * cfgCopy.price;
-
-      const createdAt = sourceData.sessionCreatedAt || new Date().toISOString();
-      const status = overrideStatus || sourceData.status || (sourceData.isFinished ? "finished" : "open");
-      const isFinished = status === "finished";
-      const timeRef = isFinished
-        ? (sourceData.finishedAt || new Date().toISOString())
-        : (sourceData.pausedAt || new Date().toISOString());
-
-      return {
-        id: sourceData.sessionId || ("sess_" + Date.now()),
-        dateKey: sourceData.sessionDateKey || getLocalDateKey(new Date(createdAt)),
-        createdAt: createdAt,
-        pausedAt: sourceData.pausedAt || null,
-        finishedAt: isFinished ? timeRef : null,
-        savedAt: new Date().toISOString(),
-        dateLabel: formatDisplayDateTime(timeRef),
-        status: status,
-        isFinished: isFinished,
-        note: (sourceData.note || "").trim(),
-        cfg: cfgCopy,
-        items: itemsCopy,
-        editLogs: logsCopy,
-        count: itemsCopy.length,
-        totalGrams: totalGrams,
-        money: money
-      };
-    }
-
-    function upsertHistoryRecord(record) {
-      const list = getHistoryList();
-      const idx = list.findIndex(item => item.id === record.id);
-      if (idx >= 0) {
-        list[idx] = record;
-      } else {
-        list.unshift(record);
-      }
-      saveHistoryList(list);
-    }
-
-    function syncSessionToHistoryIfNeeded() {
-      if (app.status === "finished" || app.isFinished) {
-        const rec = buildRecordFromData(app, "finished");
-        upsertHistoryRecord(rec);
-      } else if (app.status === "paused" && app.items.length > 0) {
-        const rec = buildRecordFromData(app, "paused");
-        upsertHistoryRecord(rec);
-      }
-    }
-
-    function addPostFinishLog(actionDesc) {
-      if (!app.isFinished) return;
-      if (!Array.isArray(app.editLogs)) app.editLogs = [];
-      app.editLogs.unshift({
-        time: formatTimeWithSeconds(new Date()),
-        action: actionDesc
-      });
-    }
-
-    function resetToFreshSession(savedCfg) {
-      const now = new Date();
-      app.sessionId = "sess_" + Date.now();
-      app.sessionDateKey = getLocalDateKey(now);
-      app.sessionCreatedAt = now.toISOString();
-      app.pausedAt = null;
-      app.finishedAt = null;
-      app.status = "open";
-      app.isFinished = false;
-      app.note = "";
-      app.items = [];
-      app.editLogs = [];
-      if (savedCfg) {
-        app.cfg = { ...app.cfg, ...savedCfg };
-      }
-      app.cfg.farmer = "";
-    }
-
-    function load() {
-      let autoSavedNotice = false;
-      try {
-        const raw = localStorage.getItem(KEY_ACTIVE);
-        if (raw) {
-          const d = JSON.parse(raw);
-          const prevCfg = { ...app.cfg, ...(d.cfg || {}) };
-          const prevItems = Array.isArray(d.items) ? d.items : [];
-
-          app.kg = typeof d.kg === "number" ? d.kg : 50;
-          app.gram = typeof d.gram === "number" ? d.gram : 0;
-          app.kgStart = typeof d.kgStart === "number" ? d.kgStart : 46;
-          app.gramOffset = typeof d.gramOffset === "number" ? d.gramOffset : 0;
-
-          if (prevItems.length > 0 && d.status !== "finished" && !d.isFinished) {
-            const rec = buildRecordFromData({ ...d, pausedAt: d.pausedAt || new Date().toISOString() }, "paused");
-            upsertHistoryRecord(rec);
-            autoSavedNotice = true;
+          ctx.fillStyle = "#15803d";
+          if (ctx.roundRect) {
+            ctx.beginPath();
+            ctx.roundRect(0, 0, 180, 180, 38);
+            ctx.fill();
+          } else {
+            ctx.fillRect(0, 0, 180, 180);
           }
 
-          resetToFreshSession(prevCfg);
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 8;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          ctx.beginPath();
+          ctx.moveTo(90, 36);
+          ctx.lineTo(90, 142);
+          ctx.moveTo(42, 62);
+          ctx.lineTo(138, 62);
+          ctx.moveTo(60, 142);
+          ctx.lineTo(120, 142);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(42, 62);
+          ctx.lineTo(24, 102);
+          ctx.lineTo(60, 102);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(138, 62);
+          ctx.lineTo(120, 102);
+          ctx.lineTo(156, 102);
+          ctx.closePath();
+          ctx.stroke();
+
+          const dataUrl = canvas.toDataURL("image/png");
+          const touchIcon = document.getElementById("appleTouchIcon");
+          const favIcon = document.getElementById("appFavicon");
+          if (touchIcon) touchIcon.href = dataUrl;
+          if (favIcon) favIcon.href = dataUrl;
+        } catch (e) {
+          /* Safe fallback */
         }
-      } catch (e) {}
-
-      persist();
-      render();
-      if (autoSavedNotice) {
-        showToast("Đã tự động lưu phiếu trước ở trạng thái Tạm dừng vào Lịch sử");
       }
-    }
 
-    function persist() {
-      try {
-        localStorage.setItem(KEY_ACTIVE, JSON.stringify(app));
-      } catch (e) {}
-    }
+      /* ================= CONSTANTS & DEFAULT STATE ================= */
+      const CROP_PRESETS = [
+        "Lúa tươi", "Lúa khô", "Lúa OM18", "Lúa Đài Thơm 8", "Nếp tươi",
+        "Bắp", "Sầu riêng", "Xoài", "Mít", "Rau màu"
+      ];
 
-    function toGrams(it) {
-      return (it.kg || 0) * 1000 + (it.gram || 0);
-    }
+      const UNIT_INFO = {
+        kg: { label: "kg", name: "Kilôgam (kg)", factor: 1 },
+        yen: { label: "yến", name: "Yến (10 kg)", factor: 10 },
+        gia: { label: "giạ", name: "Giạ (20 kg)", factor: 20 },
+        ta: { label: "tạ", name: "Tạ (100 kg)", factor: 100 },
+        tan: { label: "tấn", name: "Tấn (1.000 kg)", factor: 1000 }
+      };
 
-    function fmtDecimalKgFromGrams(grams) {
-      const val = Math.round(grams) / 1000;
-      const trimmed = Number(val.toFixed(3));
-      return String(trimmed).replace(".", ",");
-    }
-
-    function fmtKg(g) {
-      const val = Math.round(g) / 1000;
-      return val.toLocaleString("vi-VN", { maximumFractionDigits: 3 }) + " kg";
-    }
-
-    function fmtMoney(n) {
-      return Math.round(n).toLocaleString("vi-VN") + " đ";
-    }
-
-    function getGramStep() {
-      return Math.max(10, parseInt(app.cfg.gramStep, 10) || 50);
-    }
-
-    function getGramPageSize() {
-      return 10;
-    }
-
-    function getMaxGramValue() {
-      const step = getGramStep();
-      const cfgMax = Math.min(990, Math.max(0, parseInt(app.cfg.maxGram, 10) || 950));
-      return Math.min(990, Math.max(step, Math.ceil(cfgMax / step) * step));
-    }
-
-    function shiftKgWindow(delta) {
-      if (app.status === "paused") return;
-      const { minKg, maxKg } = app.cfg;
-      const next = app.kgStart + delta;
-      if (next < minKg) {
-        app.kgStart = minKg;
-      } else if (next > maxKg) {
-        app.kgStart = Math.max(minKg, maxKg - 9);
-      } else {
-        app.kgStart = next;
+      function makeSessionId() {
+        return "S_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
       }
-      persist();
-      render();
-    }
 
-    function shiftGramWindow(delta) {
-      if (app.status === "paused") return;
-      const step = getGramStep();
-      const pageSize = getGramPageSize();
-      const maxG = getMaxGramValue();
-      const pageSpan = step * pageSize;
+      function formatDateTime(ts) {
+        const d = new Date(ts || Date.now());
+        const pad = n => String(n).padStart(2, "0");
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
 
-      const nextOffset = app.gramOffset + delta * pageSpan;
-      const maxOffset = Math.max(0, Math.floor(maxG / pageSpan) * pageSpan);
+      function defaultState() {
+        return {
+          sessionId: makeSessionId(),
+          createdAt: Date.now(),
+          status: "active", // "active" | "paused" | "finished"
+          kg: 50,
+          gram: 0,
+          kgStart: 46,
+          gramOffset: 0,
+          entries: [], // [{ kg: 50, gram: 200 }]
+          editLogs: [], // [{ time, text }]
+          cfg: {
+            minKg: 1,
+            maxKg: 200,
+            minGram: 0,
+            maxGram: 950,
+            gramStep: 200,
+            batchSize: 5,
+            unit: "kg",
+            price: 7500,
+            crop: "Lúa tươi",
+            farmer: "",
+            note: ""
+          },
+          history: []
+        };
+      }
 
-      if (nextOffset <= 0) {
-        app.gramOffset = 0;
-      } else if (nextOffset > maxOffset) {
-        app.gramOffset = maxOffset;
-      } else {
+      let app = defaultState();
+      let editingIndex = null;
+      let historyFilter = "all";
+      let confirmCallback = null;
+      let kgSlideDir = null;
+      let gramSlideDir = null;
+      let swipeBlockClickUntil = 0;
+      let toastTimer = null;
+
+      /* ================= FORMATTERS & TOTALS ================= */
+      function formatWeight(totalKgFloat) {
+        const rounded = Math.round(totalKgFloat * 1000) / 1000;
+        return rounded.toLocaleString("vi-VN", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatMoney(amount) {
+        return Math.round(amount).toLocaleString("vi-VN") + " đ";
+      }
+
+      function calcTotals(entriesArr, cfgObj) {
+        const list = Array.isArray(entriesArr) ? entriesArr : [];
+        const c = cfgObj || app.cfg;
+        const totalGrams = list.reduce((sum, item) => {
+          const k = Number(item.kg) || 0;
+          const g = Number(item.gram) || 0;
+          return sum + k * 1000 + g;
+        }, 0);
+        const totalKg = totalGrams / 1000;
+        const unitObj = UNIT_INFO[c.unit] || UNIT_INFO.kg;
+        const converted = totalKg / unitObj.factor;
+        const priceVal = Number(c.price) || 0;
+        const money = converted * priceVal;
+        return {
+          count: list.length,
+          totalGrams,
+          totalKg,
+          converted,
+          money
+        };
+      }
+
+      function getRowsPerCol(cfgObj) {
+        const b = Number((cfgObj || app.cfg).batchSize);
+        return b >= 1 && b <= 20 ? Math.floor(b) : 5;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastMsg");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2500);
+      }
+
+      /* ================= MODAL HELPERS ================= */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("open");
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+      }
+
+      function askConfirm(title, message, onOk) {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMessage").textContent = message;
+        confirmCallback = onOk;
+        openModal("confirmModal");
+      }
+
+      /* ================= STATE PERSISTENCE & HISTORY SYNC ================= */
+      function persist() {
+        syncCurrentSessionToHistory();
+        writeStorage(app);
+      }
+
+      function syncCurrentSessionToHistory() {
+        if (app.entries.length === 0 && app.status === "active") return;
+        const idx = app.history.findIndex(h => h.sessionId === app.sessionId);
+        const snapshot = {
+          sessionId: app.sessionId,
+          createdAt: app.createdAt,
+          updatedAt: Date.now(),
+          status: app.status,
+          entries: JSON.parse(JSON.stringify(app.entries)),
+          editLogs: JSON.parse(JSON.stringify(app.editLogs)),
+          cfg: JSON.parse(JSON.stringify(app.cfg))
+        };
+        if (idx >= 0) {
+          app.history[idx] = snapshot;
+        } else {
+          app.history.unshift(snapshot);
+        }
+      }
+
+      function recordAuditIfFinished(description) {
+        if (app.status === "finished") {
+          app.editLogs.unshift({
+            time: formatDateTime(Date.now()),
+            text: description
+          });
+        }
+      }
+
+      /* ================= GRAM & KG WINDOW HELPERS ================= */
+      function getGramStep() {
+        const s = Number(app.cfg.gramStep);
+        return [50, 100, 200, 250].includes(s) ? s : 200;
+      }
+
+      function getMinGramValue() {
+        const m = Number(app.cfg.minGram);
+        if (isNaN(m) || m < 0) return 0;
+        return Math.min(900, m);
+      }
+
+      function getMaxGramValue() {
+        const minG = getMinGramValue();
+        const m = Number(app.cfg.maxGram);
+        if (isNaN(m) || m < minG) return 950;
+        return Math.min(950, m);
+      }
+
+      function getAllGramValues() {
+        const step = getGramStep();
+        const minG = getMinGramValue();
+        const maxG = getMaxGramValue();
+        const vals = [];
+        for (let g = minG; g <= maxG; g += step) {
+          vals.push(g);
+        }
+        return vals.length > 0 ? vals : [0];
+      }
+
+      function getGramListForCurrentPage() {
+        const allVals = getAllGramValues();
+        const pageSize = 5;
+        const maxStart = Math.max(0, allVals.length - pageSize);
+        if (app.gramOffset < 0) app.gramOffset = 0;
+        if (app.gramOffset > maxStart) app.gramOffset = maxStart;
+        return allVals.slice(app.gramOffset, app.gramOffset + pageSize);
+      }
+
+      function shiftKgWindow(delta) {
+        if (app.status !== "active") return;
+        const minKg = Number(app.cfg.minKg) || 1;
+        const maxKg = Number(app.cfg.maxKg) || 200;
+        const prevStart = app.kgStart;
+        const next = app.kgStart + delta;
+
+        if (next < minKg) {
+          app.kgStart = minKg;
+        } else if (next > maxKg) {
+          app.kgStart = Math.max(minKg, maxKg - 9);
+        } else {
+          app.kgStart = next;
+        }
+
+        if (app.kgStart !== prevStart) {
+          kgSlideDir = app.kgStart > prevStart ? "next" : "prev";
+        }
+        persist();
+        render();
+      }
+
+      function shiftGramWindow(deltaPages) {
+        if (app.status !== "active") return;
+        const allVals = getAllGramValues();
+        const pageSize = 5;
+        const maxStart = Math.max(0, allVals.length - pageSize);
+        const prevOffset = app.gramOffset;
+        const nextOffset = Math.max(0, Math.min(maxStart, app.gramOffset + deltaPages * pageSize));
+
         app.gramOffset = nextOffset;
-      }
-
-      persist();
-      render();
-    }
-
-    function selectKg(val) {
-      if (app.status === "paused") return;
-      app.kg = val;
-      persist();
-      render();
-    }
-
-    function selectGram(val) {
-      if (app.status === "paused") return;
-      app.gram = val;
-      persist();
-      render();
-    }
-
-    function saveEntry() {
-      if (app.status === "paused") {
-        showToast("Phiếu đang Tạm dừng. Bấm Tiếp tục cân để nhập thêm");
-        return;
-      }
-      let k = Math.max(0, parseInt(app.kg, 10) || 0);
-      let g = Math.max(0, parseInt(app.gram, 10) || 0);
-      if (g >= 1000) {
-        k += Math.floor(g / 1000);
-        g = g % 1000;
-      }
-      if (k === 0 && g === 0) return;
-      app.items.push({ kg: k, gram: g });
-
-      if (app.isFinished) {
-        const addedLabel = fmtDecimalKgFromGrams(k * 1000 + g);
-        addPostFinishLog(`Thêm số cân lần #${app.items.length}: ${addedLabel} kg`);
-        syncSessionToHistoryIfNeeded();
-        showToast("Đã thêm & ghi lịch sử thay đổi");
-      }
-
-      persist();
-      render();
-    }
-
-    function undoLast() {
-      if (app.status === "paused") {
-        showToast("Phiếu đang Tạm dừng. Bấm Tiếp tục cân để chỉnh sửa");
-        return;
-      }
-      if (!app.items.length) return;
-      const removedIdx = app.items.length;
-      const removedItem = app.items[app.items.length - 1];
-      const removedLabel = fmtDecimalKgFromGrams(toGrams(removedItem));
-
-      app.items.pop();
-
-      if (app.isFinished) {
-        addPostFinishLog(`Xóa lần vừa thêm #${removedIdx}: ${removedLabel} kg`);
-        syncSessionToHistoryIfNeeded();
-        showToast("Đã xóa & ghi lịch sử thay đổi");
-      }
-
-      persist();
-      render();
-    }
-
-    function handlePauseClick() {
-      if (app.status === "paused") {
-        resumeCurrentSession();
-        return;
-      }
-      if (!app.items.length) {
-        showToast("Chưa có lần cân nào để tạm dừng");
-        return;
-      }
-      if (app.isFinished) {
-        showToast("Phiếu này đã Kết thúc chốt sổ");
-        return;
-      }
-      openPauseModal();
-    }
-
-    function openPauseModal() {
-      const c = app.cfg;
-      const u = UNITS[c.unit] || UNITS.kg;
-      let totalGrams = 0;
-      app.items.forEach(it => { totalGrams += toGrams(it); });
-      const totalKg = totalGrams / 1000;
-      const conv = totalKg / u.factor;
-      const money = conv * c.price;
-
-      document.getElementById("pauseSummaryText").innerHTML =
-        `<strong>Đang cân được:</strong> ${app.items.length} lần<br>` +
-        `<strong>Tổng số ký tạm tính:</strong> ${fmtKg(totalGrams)} (${conv.toLocaleString("vi-VN", { maximumFractionDigits: 3 })} ${u.label})<br>` +
-        `<strong>Thành tiền tạm tính:</strong> ${fmtMoney(money)}`;
-
-      document.getElementById("pauseFarmerInput").value = app.cfg.farmer || "";
-      document.getElementById("pauseNoteInput").value = app.note || "";
-      document.getElementById("pauseModal").classList.add("open");
-    }
-
-    function closePauseModal() {
-      document.getElementById("pauseModal").classList.remove("open");
-    }
-
-    function confirmPauseSession(createNewAfter) {
-      app.cfg.farmer = document.getElementById("pauseFarmerInput").value.trim();
-      app.note = document.getElementById("pauseNoteInput").value.trim();
-      app.status = "paused";
-      app.isFinished = false;
-      app.pausedAt = new Date().toISOString();
-      syncSessionToHistoryIfNeeded();
-      closePauseModal();
-
-      if (createNewAfter) {
-        resetToFreshSession();
-        persist();
-        render();
-        showToast("Đã lưu phiếu Tạm dừng & mở phiếu mới cho người khác");
-      } else {
-        persist();
-        render();
-        showToast("Đã tạm dừng phiếu cân & lưu vào Lịch sử");
-      }
-    }
-
-    function resumeCurrentSession() {
-      app.status = "open";
-      app.isFinished = false;
-      app.pausedAt = null;
-      if (app.items.length > 0) {
-        const rec = buildRecordFromData(app, "paused");
-        upsertHistoryRecord(rec);
-      }
-      persist();
-      render();
-      showToast("Đã mở khóa — Tiếp tục cân bình thường");
-    }
-
-    function openFinishModal() {
-      if (!app.items.length) {
-        showToast("Chưa có lần cân nào để kết thúc");
-        return;
-      }
-      const c = app.cfg;
-      const u = UNITS[c.unit] || UNITS.kg;
-      let totalGrams = 0;
-      app.items.forEach(it => { totalGrams += toGrams(it); });
-      const totalKg = totalGrams / 1000;
-      const conv = totalKg / u.factor;
-      const money = conv * c.price;
-
-      document.getElementById("finishSummaryText").innerHTML =
-        `<strong>Số lần cân:</strong> ${app.items.length} lần<br>` +
-        `<strong>Tổng số ký:</strong> ${fmtKg(totalGrams)} (${conv.toLocaleString("vi-VN", { maximumFractionDigits: 3 })} ${u.label})<br>` +
-        `<strong>Thành tiền:</strong> ${fmtMoney(money)}`;
-
-      document.getElementById("finishFarmerInput").value = app.cfg.farmer || "";
-      document.getElementById("finishNoteInput").value = app.note || "";
-      document.getElementById("finishModal").classList.add("open");
-    }
-
-    function closeFinishModal() {
-      document.getElementById("finishModal").classList.remove("open");
-    }
-
-    function confirmFinishSession(createNewAfter) {
-      const oldFarmer = (app.cfg.farmer || "").trim();
-      const newFarmer = document.getElementById("finishFarmerInput").value.trim();
-      app.cfg.farmer = newFarmer;
-      app.note = document.getElementById("finishNoteInput").value.trim();
-      if (!app.isFinished) {
-        app.isFinished = true;
-        app.status = "finished";
-        app.finishedAt = new Date().toISOString();
-      } else if (oldFarmer !== newFarmer) {
-        addPostFinishLog(`Cập nhật tên nông dân: ${newFarmer || "(Trống)"}`);
-      }
-      syncSessionToHistoryIfNeeded();
-      closeFinishModal();
-
-      if (createNewAfter) {
-        resetToFreshSession();
-        persist();
-        render();
-        showToast("Đã kết thúc phiếu cũ & mở phiếu cân mới");
-      } else {
-        persist();
-        render();
-        showToast("Đã kết thúc ngày cân & lưu vào Lịch sử");
-      }
-    }
-
-    function confirmNewSheet() {
-      if (!app.items.length || app.isFinished || app.status === "paused") {
-        resetToFreshSession();
-        persist();
-        render();
-        showToast("Đã mở phiếu cân mới");
-        return;
-      }
-      document.getElementById("newModalNote").value = app.note || "";
-      document.getElementById("newConfirmModal").classList.add("open");
-    }
-
-    function closeNewConfirm() {
-      document.getElementById("newConfirmModal").classList.remove("open");
-    }
-
-    function pauseAndCreateNew() {
-      app.note = document.getElementById("newModalNote").value.trim();
-      app.status = "paused";
-      app.isFinished = false;
-      app.pausedAt = new Date().toISOString();
-      syncSessionToHistoryIfNeeded();
-      closeNewConfirm();
-      resetToFreshSession();
-      persist();
-      render();
-      showToast("Đã tạm dừng phiếu cũ & mở phiếu mới");
-    }
-
-    function finishAndCreateNew() {
-      app.note = document.getElementById("newModalNote").value.trim();
-      app.status = "finished";
-      app.isFinished = true;
-      app.finishedAt = new Date().toISOString();
-      syncSessionToHistoryIfNeeded();
-      closeNewConfirm();
-      resetToFreshSession();
-      persist();
-      render();
-      showToast("Đã kết thúc phiếu cũ & mở phiếu mới");
-    }
-
-    function discardAndCreateNew() {
-      closeNewConfirm();
-      resetToFreshSession();
-      persist();
-      render();
-      showToast("Đã mở phiếu cân mới");
-    }
-
-    function setHistoryFilter(mode) {
-      historyFilter = mode;
-      document.getElementById("chipAll").classList.toggle("active", mode === "all");
-      document.getElementById("chipPaused").classList.toggle("active", mode === "paused");
-      document.getElementById("chipFinished").classList.toggle("active", mode === "finished");
-      renderHistoryList();
-    }
-
-    function openHistory() {
-      document.getElementById("historySearchInput").value = "";
-      setHistoryFilter("all");
-      document.getElementById("historyModal").classList.add("open");
-    }
-
-    function closeHistory() {
-      document.getElementById("historyModal").classList.remove("open");
-    }
-
-    function renderHistoryList() {
-      const container = document.getElementById("historyList");
-      const kw = (document.getElementById("historySearchInput").value || "").trim().toLowerCase();
-      const list = getHistoryList();
-
-      const filtered = list.filter(item => {
-        const st = item.status || (item.isFinished ? "finished" : "paused");
-        if (historyFilter !== "all" && st !== historyFilter) return false;
-        if (!kw) return true;
-        const hay = `${item.dateLabel} ${item.note || ""} ${item.cfg.farmer || ""} ${item.cfg.product || ""}`.toLowerCase();
-        return hay.includes(kw);
-      });
-
-      if (!filtered.length) {
-        container.innerHTML = `<div style="text-align:center;color:#64748b;font-size:13px;padding:18px;">Không có phiếu cân nào phù hợp.</div>`;
-        return;
-      }
-
-      container.innerHTML = "";
-      filtered.forEach(item => {
-        const u = UNITS[item.cfg.unit] || UNITS.kg;
-        const totalKg = (item.totalGrams || 0) / 1000;
-        const conv = totalKg / u.factor;
-        const isCurrent = item.id === app.sessionId;
-        const st = item.status || (item.isFinished ? "finished" : "paused");
-        const isPaused = st === "paused";
-        const logsCount = Array.isArray(item.editLogs) ? item.editLogs.length : 0;
-
-        const badgeHtml = isPaused
-          ? `<span class="status-badge paused">⏸ Tạm dừng</span>`
-          : `<span class="status-badge finished">✓ Đã kết thúc</span>`;
-
-        const actionBtnHtml = isPaused
-          ? `<button type="button" class="top-btn" style="background:#2563eb;padding:6px 11px;font-size:12px;" onclick="loadHistoryItem('${item.id}', true)">▶ Tiếp tục cân</button>`
-          : `<button type="button" class="top-btn" style="background:var(--brand-primary);padding:6px 11px;font-size:12px;" onclick="loadHistoryItem('${item.id}', false)">Mở xem / Sửa</button>`;
-
-        const div = document.createElement("div");
-        div.className = "history-item " + (isPaused ? "paused-item" : "finished-item") + (isCurrent ? " active-session" : "");
-        div.innerHTML = `
-          <div class="h-top">
-            <div class="h-date">${item.dateLabel} ${isCurrent ? "<span style='color:#15803d'>(Đang mở)</span>" : ""}</div>
-            ${badgeHtml}
-          </div>
-          ${item.note ? `<div><span class="h-note">Ghi chú: ${escapeHtml(item.note)}</span></div>` : ""}
-          <div class="h-meta">Nông sản: <strong>${escapeHtml(item.cfg.product)}</strong> • Nông dân: ${escapeHtml(item.cfg.farmer || "---")}</div>
-          <div class="h-stats">
-            ${item.count} lần • ${fmtKg(item.totalGrams)} (${conv.toLocaleString("vi-VN", { maximumFractionDigits: 3 })} ${u.label}) • ${fmtMoney(item.money)}
-          </div>
-          ${logsCount > 0 ? `<div class="h-audit">Có ${logsCount} thay đổi sau khi kết thúc (gần nhất: ${escapeHtml(item.editLogs[0].action)})</div>` : ""}
-          <div class="h-actions">
-            <button type="button" class="small-btn" onclick="deleteHistoryItem('${item.id}')">Xóa</button>
-            ${actionBtnHtml}
-          </div>
-        `;
-        container.appendChild(div);
-      });
-    }
-
-    function escapeHtml(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function applyHistoryRecordToApp(found, autoResume) {
-      const st = found.status || (found.isFinished ? "finished" : "paused");
-      app.sessionId = found.id;
-      app.sessionDateKey = found.dateKey || getLocalDateKey(new Date(found.createdAt || Date.now()));
-      app.sessionCreatedAt = found.createdAt || new Date().toISOString();
-      app.pausedAt = found.pausedAt || null;
-      app.finishedAt = found.finishedAt || null;
-      app.note = found.note || "";
-      app.cfg = { ...app.cfg, ...(found.cfg || {}) };
-      app.items = Array.isArray(found.items) ? found.items.map(x => ({ kg: x.kg, gram: x.gram })) : [];
-      app.editLogs = Array.isArray(found.editLogs) ? found.editLogs.map(l => ({ time: l.time, action: l.action })) : [];
-
-      if (st === "paused" && autoResume) {
-        app.status = "open";
-        app.isFinished = false;
-        app.pausedAt = null;
-        showToast("Đã khôi phục phiếu Tạm dừng — Tiếp tục cân");
-      } else if (st === "paused") {
-        app.status = "paused";
-        app.isFinished = false;
-        showToast("Đã mở phiếu Tạm dừng");
-      } else {
-        app.status = "finished";
-        app.isFinished = true;
-        showToast("Đã mở lại phiếu đã Kết thúc");
-      }
-
-      persist();
-      closeHistory();
-      render();
-    }
-
-    function loadHistoryItem(id, autoResume) {
-      const list = getHistoryList();
-      const found = list.find(x => x.id === id);
-      if (!found) return;
-
-      if (app.status === "open" && app.items.length > 0 && app.sessionId !== found.id) {
-        openConfirmDialog(
-          "Thay thế phiếu đang cân?",
-          "Phiếu hiện tại đang cân dở chưa lưu. Mở phiếu khác sẽ thay thế phiếu đang làm việc trên màn hình, bạn có chắc muốn tiếp tục?",
-          "Tiếp tục mở",
-          "#15803d",
-          () => applyHistoryRecordToApp(found, autoResume)
-        );
-        return;
-      }
-
-      applyHistoryRecordToApp(found, autoResume);
-    }
-
-    function deleteHistoryItem(id) {
-      openConfirmDialog(
-        "Xóa phiếu khỏi lịch sử",
-        "Bạn có chắc chắn muốn xóa vĩnh viễn phiếu cân này khỏi Lịch sử không?",
-        "Xóa phiếu",
-        "#b91c1c",
-        () => {
-          const list = getHistoryList().filter(x => x.id !== id);
-          saveHistoryList(list);
-          renderHistoryList();
-          render();
-          showToast("Đã xóa khỏi lịch sử");
+        if (app.gramOffset !== prevOffset) {
+          gramSlideDir = app.gramOffset > prevOffset ? "next" : "prev";
         }
-      );
-    }
-
-    function openEditModal(idx) {
-      if (app.status === "paused") {
-        showToast("Phiếu đang Tạm dừng. Bấm Tiếp tục cân để sửa số cân");
-        return;
-      }
-      const it = app.items[idx];
-      if (!it) return;
-      editingIndex = idx;
-      document.getElementById("editTitle").textContent = `Sửa lần cân thứ #${idx + 1}`;
-      document.getElementById("editKg").value = it.kg;
-      document.getElementById("editGram").value = it.gram;
-      document.getElementById("editDecimal").value = fmtDecimalKgFromGrams(toGrams(it));
-      document.getElementById("editModal").classList.add("open");
-      setTimeout(() => document.getElementById("editDecimal").focus(), 50);
-    }
-
-    function closeEditModal() {
-      editingIndex = null;
-      document.getElementById("editModal").classList.remove("open");
-    }
-
-    function syncFromDecimalInput() {
-      const raw = document.getElementById("editDecimal").value.trim().replace(",", ".");
-      const num = parseFloat(raw);
-      if (Number.isNaN(num) || num < 0) return;
-      const totalGrams = Math.round(num * 1000);
-      document.getElementById("editKg").value = Math.floor(totalGrams / 1000);
-      document.getElementById("editGram").value = totalGrams % 1000;
-    }
-
-    function saveEditedItem() {
-      if (editingIndex === null) return;
-      let k = Math.max(0, parseInt(document.getElementById("editKg").value, 10) || 0);
-      let g = Math.max(0, parseInt(document.getElementById("editGram").value, 10) || 0);
-      if (g >= 1000) {
-        k += Math.floor(g / 1000);
-        g = g % 1000;
-      }
-      if (k === 0 && g === 0) {
-        showToast("Số ký phải lớn hơn 0");
-        return;
+        persist();
+        render();
       }
 
-      const oldItem = app.items[editingIndex];
-      const oldLabel = fmtDecimalKgFromGrams(toGrams(oldItem));
-      const newLabel = fmtDecimalKgFromGrams(k * 1000 + g);
-      const sttNum = editingIndex + 1;
-
-      app.items[editingIndex] = { kg: k, gram: g };
-
-      if (app.isFinished && oldLabel !== newLabel) {
-        addPostFinishLog(`Sửa lần #${sttNum}: ${oldLabel} kg -> ${newLabel} kg`);
-        syncSessionToHistoryIfNeeded();
-        showToast("Đã sửa & ghi lịch sử thay đổi");
-      } else {
-        showToast("Đã sửa số cân");
+      function selectKg(val) {
+        if (app.status !== "active" || Date.now() < swipeBlockClickUntil) return;
+        app.kg = val;
+        persist();
+        render();
       }
 
-      persist();
-      closeEditModal();
-      render();
-    }
-
-    function deleteEditingItem() {
-      if (editingIndex === null) return;
-      const oldItem = app.items[editingIndex];
-      const oldLabel = fmtDecimalKgFromGrams(toGrams(oldItem));
-      const sttNum = editingIndex + 1;
-
-      app.items.splice(editingIndex, 1);
-
-      if (app.isFinished) {
-        addPostFinishLog(`Xóa lần #${sttNum}: ${oldLabel} kg`);
-        syncSessionToHistoryIfNeeded();
-        showToast("Đã xóa & ghi lịch sử thay đổi");
-      } else {
-        showToast("Đã xóa lần cân này");
+      function selectGram(val) {
+        if (app.status !== "active" || Date.now() < swipeBlockClickUntil) return;
+        app.gram = val;
+        persist();
+        render();
       }
 
-      persist();
-      closeEditModal();
-      render();
-    }
+      /* ================= CLEAN TOUCH SWIPE GESTURE FOR GRIDS ================= */
+      function bindGridSwipeGesture(gridEl, onSwipeNext, onSwipePrev) {
+        if (!gridEl || gridEl.dataset.swipeBound === "1") return;
+        gridEl.dataset.swipeBound = "1";
 
-    function openSettings() {
-      const c = app.cfg;
-      document.getElementById("sMinKg").value = c.minKg;
-      document.getElementById("sMaxKg").value = c.maxKg;
-      document.getElementById("sMinGram").value = c.minGram;
-      document.getElementById("sMaxGram").value = c.maxGram;
-      document.getElementById("sGramStep").value = c.gramStep;
-      document.getElementById("sBatch").value = c.batchSize;
-      document.getElementById("sUnit").value = c.unit;
-      document.getElementById("sPrice").value = c.price;
-      document.getElementById("sProduct").value = c.product;
-      document.getElementById("sFarmer").value = c.farmer;
-      document.getElementById("sNote").value = app.note || "";
-      document.getElementById("settingsModal").classList.add("open");
-    }
+        let startX = 0;
+        let startY = 0;
+        let tracking = false;
+        let horizontalLocked = false;
+        let lastDeltaX = 0;
 
-    function closeSettings() {
-      document.getElementById("settingsModal").classList.remove("open");
-    }
+        gridEl.addEventListener("touchstart", function (e) {
+          if (app.status !== "active" || !e.touches || e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          tracking = true;
+          horizontalLocked = false;
+          lastDeltaX = 0;
+          gridEl.style.transition = "none";
+        }, { passive: true });
 
-    function applySettings() {
-      const c = app.cfg;
-      c.minKg = Math.max(0, parseInt(document.getElementById("sMinKg").value, 10) || 0);
-      c.maxKg = Math.max(c.minKg, parseInt(document.getElementById("sMaxKg").value, 10) || c.minKg + 10);
-      c.minGram = Math.max(0, Math.min(990, parseInt(document.getElementById("sMinGram").value, 10) || 0));
-      c.maxGram = Math.max(c.minGram, Math.min(990, parseInt(document.getElementById("sMaxGram").value, 10) || c.minGram));
-      c.gramStep = Math.max(10, parseInt(document.getElementById("sGramStep").value, 10) || 50);
-      c.batchSize = Math.max(2, parseInt(document.getElementById("sBatch").value, 10) || 5);
-      c.unit = document.getElementById("sUnit").value;
-      c.price = Math.max(0, Number(document.getElementById("sPrice").value) || 0);
-      c.product = document.getElementById("sProduct").value.trim() || "Nông sản";
-      c.farmer = document.getElementById("sFarmer").value.trim();
-      app.note = document.getElementById("sNote").value.trim();
+        gridEl.addEventListener("touchmove", function (e) {
+          if (!tracking || !e.touches || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
 
-      if (app.kgStart < c.minKg) app.kgStart = c.minKg;
-      if (app.kgStart > c.maxKg) app.kgStart = c.minKg;
-      app.gramOffset = 0;
-
-      if (app.isFinished) {
-        addPostFinishLog("Cập nhật cài đặt / đơn giá / thông tin phiếu");
-      }
-      syncSessionToHistoryIfNeeded();
-
-      persist();
-      closeSettings();
-      render();
-    }
-
-    function buildDotList(batchSize) {
-      const colsPerDot = 5;
-      const dotSpan = batchSize * colsPerDot;
-      const dotList = [];
-
-      for (let startIdx = 0; startIdx < app.items.length; startIdx += dotSpan) {
-        const slice = app.items.slice(startIdx, startIdx + dotSpan);
-        const cols = [];
-        let dotGrams = 0;
-
-        for (let colIdx = 0; colIdx < colsPerDot; colIdx++) {
-          const cStart = colIdx * batchSize;
-          const colItems = [];
-          let colGrams = 0;
-
-          for (let r = 0; r < batchSize; r++) {
-            const localIdx = cStart + r;
-            if (localIdx < slice.length) {
-              const globalIdx = startIdx + localIdx;
-              const g = toGrams(slice[localIdx]);
-              colGrams += g;
-              dotGrams += g;
-              colItems.push({
-                globalIdx: globalIdx,
-                stt: globalIdx + 1,
-                grams: g,
-                label: fmtDecimalKgFromGrams(g)
-              });
-            } else {
-              colItems.push(null);
+          if (!horizontalLocked) {
+            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+              tracking = false;
+              gridEl.style.transform = "";
+              return;
+            }
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              horizontalLocked = true;
             }
           }
 
-          const hasAny = colItems.some(x => x !== null);
-          cols.push({
-            items: colItems,
-            hasAny: hasAny,
-            totalGrams: colGrams,
-            totalLabel: hasAny ? fmtDecimalKgFromGrams(colGrams) : ""
-          });
-        }
-
-        dotList.push({
-          dotNumber: Math.floor(startIdx / dotSpan) + 1,
-          startStt: startIdx + 1,
-          endStt: startIdx + slice.length,
-          cols: cols,
-          dotGrams: dotGrams,
-          dotLabel: fmtDecimalKgFromGrams(dotGrams)
-        });
-      }
-
-      return dotList;
-    }
-
-    function render() {
-      const c = app.cfg;
-      const u = UNITS[c.unit] || UNITS.kg;
-      const batchSize = c.batchSize;
-      const isPaused = app.status === "paused";
-
-      document.getElementById("histCountBadge").textContent = getHistoryList().length;
-      document.getElementById("nextStt").textContent = `#${app.items.length + 1}`;
-      document.getElementById("lblProduct").textContent = c.product;
-      document.getElementById("lblPrice").textContent = `${fmtMoney(c.price)}/${u.label}`;
-
-      const pausedBanner = document.getElementById("pausedBanner");
-      const badge = document.getElementById("sessionStatusBadge");
-      const controlsRow = document.getElementById("sessionControlsRow");
-      const inlinePauseBtn = document.getElementById("inlinePauseBtn");
-      const inlineFinishBtn = document.getElementById("inlineFinishBtn");
-
-      pausedBanner.classList.toggle("show", isPaused);
-
-      if (isPaused) {
-        badge.textContent = "Tạm dừng";
-        badge.className = "status-badge paused";
-        inlinePauseBtn.style.display = "block";
-        inlinePauseBtn.textContent = "▶ Tiếp tục";
-        inlinePauseBtn.className = "small-btn pause-inline resuming";
-        controlsRow.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))";
-      } else if (app.isFinished) {
-        badge.textContent = "Đã kết thúc";
-        badge.className = "status-badge finished";
-        inlinePauseBtn.style.display = "none";
-        controlsRow.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
-      } else {
-        badge.textContent = "Đang cân";
-        badge.className = "status-badge open";
-        inlinePauseBtn.style.display = "block";
-        inlinePauseBtn.textContent = "⏸ Tạm dừng";
-        inlinePauseBtn.className = "small-btn pause-inline";
-        controlsRow.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))";
-      }
-
-      if (app.isFinished) {
-        inlineFinishBtn.textContent = "✓ Đã chốt";
-        inlineFinishBtn.className = "small-btn finish-inline done";
-      } else {
-        inlineFinishBtn.textContent = "✓ Kết thúc";
-        inlineFinishBtn.className = "small-btn finish-inline";
-      }
-
-      document.getElementById("btnAddEntry").disabled = isPaused;
-      document.getElementById("btnKgPrev").disabled = isPaused;
-      document.getElementById("btnKgNext").disabled = isPaused;
-      document.getElementById("btnGramPrev").disabled = isPaused;
-      document.getElementById("btnGramNext").disabled = isPaused;
-      document.getElementById("inlineUndoBtn").disabled = isPaused;
-
-      const metaFarmerPill = document.getElementById("metaFarmerPill");
-      const trimmedFarmer = (c.farmer || "").trim();
-      if (trimmedFarmer) {
-        metaFarmerPill.textContent = `👤 Nông dân: ${trimmedFarmer}`;
-        metaFarmerPill.title = trimmedFarmer;
-        metaFarmerPill.classList.add("show");
-      } else {
-        metaFarmerPill.textContent = "";
-        metaFarmerPill.classList.remove("show");
-      }
-
-      const metaNotePill = document.getElementById("metaNotePill");
-      const trimmedNote = (app.note || "").trim();
-      if (trimmedNote) {
-        metaNotePill.textContent = `Ghi chú: ${trimmedNote}`;
-        metaNotePill.title = trimmedNote;
-        metaNotePill.classList.add("show");
-      } else {
-        metaNotePill.textContent = "";
-        metaNotePill.classList.remove("show");
-      }
-
-      const selectedGrams = (Number(app.kg) || 0) * 1000 + (Number(app.gram) || 0);
-      document.getElementById("weightDisplay").value = `${fmtDecimalKgFromGrams(selectedGrams)} kg`;
-
-      const kgGrid = document.getElementById("kgGrid");
-      kgGrid.innerHTML = "";
-      const startK = Math.max(c.minKg, app.kgStart);
-      const endK = Math.min(c.maxKg, startK + 9);
-      document.getElementById("kgWindowText").textContent = `${startK} - ${endK} kg`;
-      document.getElementById("kgBoundsText").textContent = `${c.minKg} - ${c.maxKg}`;
-
-      for (let k = startK; k <= endK; k++) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "num-btn" + (app.kg === k ? " selected" : "");
-        b.textContent = `${k}`;
-        b.disabled = isPaused;
-        b.onclick = () => selectKg(k);
-        kgGrid.appendChild(b);
-      }
-
-      const gramGrid = document.getElementById("gramGrid");
-      gramGrid.innerHTML = "";
-      const step = getGramStep();
-      const pageSize = getGramPageSize();
-      const maxG = getMaxGramValue();
-      const minCfgGram = Math.max(0, parseInt(c.minGram, 10) || 0);
-
-      document.getElementById("gramStepText").textContent = `${step}g`;
-
-      const listGram = [];
-      if (app.gramOffset === 0) {
-        listGram.push(0);
-        const firstStep = Math.max(step, Math.ceil(minCfgGram / step) * step);
-        for (let g = firstStep; g <= maxG && listGram.length < pageSize; g += step) {
-          listGram.push(g);
-        }
-      } else {
-        const startG = Math.max(step, app.gramOffset);
-        for (let g = startG; g <= maxG && listGram.length < pageSize; g += step) {
-          listGram.push(g);
-        }
-      }
-
-      const firstLabel = listGram.length ? `${listGram[0]}g` : "0g";
-      const lastLabel = listGram.length ? `${listGram[listGram.length - 1]}g` : "0g";
-      document.getElementById("gramWindowText").textContent =
-        listGram.length > 1 ? `${firstLabel} - ${lastLabel}` : firstLabel;
-
-      listGram.forEach(g => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "num-btn" + (app.gram === g ? " selected" : "");
-        b.textContent = `${g}g`;
-        b.disabled = isPaused;
-        b.onclick = () => selectGram(g);
-        gramGrid.appendChild(b);
-      });
-
-      const blocksWrap = document.getElementById("blocksWrap");
-      blocksWrap.innerHTML = "";
-      const dotList = buildDotList(batchSize);
-
-      if (!dotList.length) {
-        blocksWrap.innerHTML = `<div style="text-align:center;color:#64748b;font-size:12.5px;padding:14px;">Chưa có lần cân nào. Hãy chọn ký, gam rồi bấm + THÊM.</div>`;
-      } else {
-        dotList.forEach(dot => {
-          const card = document.createElement("div");
-          card.className = "dot-card";
-
-          let html = `
-            <div class="dot-title">
-              <span>Đợt cân thứ ${dot.dotNumber} (từ lần #${dot.startStt} đến #${dot.endStt})</span>
-              <span>Tổng: ${dot.dotLabel} kg</span>
-            </div>
-            <table class="matrix-table">
-              <tbody>
-          `;
-
-          for (let r = 0; r < batchSize; r++) {
-            html += "<tr>";
-            dot.cols.forEach(col => {
-              const cell = col.items[r];
-              if (cell) {
-                if (isPaused) {
-                  html += `<td class="cell-paused" title="Đang tạm dừng">${cell.label}</td>`;
-                } else {
-                  html += `<td class="cell-clickable" title="Lần #${cell.stt} - Chạm để sửa" onclick="openEditModal(${cell.globalIdx})">${cell.label}</td>`;
-                }
-              } else {
-                html += `<td class="cell-empty">-</td>`;
-              }
-            });
-            html += "</tr>";
+          if (horizontalLocked) {
+            lastDeltaX = dx;
+            const dampedX = Math.max(-44, Math.min(44, dx * 0.45));
+            gridEl.style.transform = `translateX(${dampedX}px)`;
           }
+        }, { passive: true });
 
-          html += `
-                <tr class="col-total-row">
-                  ${dot.cols.map(col => `<td>${col.hasAny ? col.totalLabel : "-"}</td>`).join("")}
-                </tr>
-                <tr class="dot-total-row">
-                  <td colspan="5">Tổng đợt cân thứ ${dot.dotNumber}: ${dot.dotLabel} kg</td>
-                </tr>
-              </tbody>
-            </table>
-          `;
+        function endSwipe() {
+          if (!tracking) return;
+          tracking = false;
+          gridEl.style.transition = "transform 0.18s ease-out";
+          gridEl.style.transform = "";
 
-          card.innerHTML = html;
-          blocksWrap.appendChild(card);
-        });
-      }
-
-      const auditBox = document.getElementById("auditBox");
-      const auditList = document.getElementById("auditList");
-      const logs = Array.isArray(app.editLogs) ? app.editLogs : [];
-      if (logs.length > 0) {
-        auditBox.style.display = "block";
-        document.getElementById("auditCount").textContent = logs.length;
-        auditList.innerHTML = logs
-          .map(l => `<li><span class="audit-time">[${escapeHtml(l.time)}]</span> ${escapeHtml(l.action)}</li>`)
-          .join("");
-      } else {
-        auditBox.style.display = "none";
-        auditList.innerHTML = "";
-      }
-
-      let totalGrams = 0;
-      app.items.forEach(it => { totalGrams += toGrams(it); });
-      const totalKg = totalGrams / 1000;
-      const conv = totalKg / u.factor;
-      const money = conv * c.price;
-
-      document.getElementById("stCount").textContent = `${app.items.length} lần`;
-      document.getElementById("stKg").textContent = fmtKg(totalGrams);
-      document.getElementById("stUnit").textContent = u.label;
-      document.getElementById("stConv").textContent = `${conv.toLocaleString("vi-VN", { maximumFractionDigits: 3 })} ${u.label}`;
-      document.getElementById("stMoney").textContent = fmtMoney(money);
-    }
-
-    function asciiVN(str) {
-      return String(str || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/đ/g, "d")
-        .replace(/Đ/g, "D")
-        .replace(/[^\x20-\x7E]/g, " ");
-    }
-
-    function pdfEsc(s) {
-      return asciiVN(s).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
-    }
-
-    function buildPDFBlob() {
-      const c = app.cfg;
-      const u = UNITS[c.unit] || UNITS.kg;
-      const batchSize = c.batchSize;
-      const dotList = buildDotList(batchSize);
-
-      const pageH = 842;
-      const pagesLines = [];
-      let lines = [];
-      let y = 795;
-
-      const addLine = (x, py, text, size = 9.5, bold = false) => {
-        lines.push(`BT /${bold ? "F2" : "F1"} ${size} Tf 1 0 0 1 ${x} ${py} Tm (${pdfEsc(text)}) Tj ET`);
-      };
-      const addRectLine = (x1, py, x2) => {
-        lines.push(`0.5 w ${x1} ${py} m ${x2} ${py} l S`);
-      };
-
-      const startNewPage = (isFirst) => {
-        lines = [];
-        y = 795;
-        if (isFirst) {
-          addLine(160, y, "BANG KE CAN NONG SAN", 15, true);
-          y -= 18;
-          addLine(40, y, `Ba con / Nong dan: ${c.farmer || "_______________"}   |   Loai: ${c.product}   |   Ngay: ${new Date().toLocaleDateString("vi-VN")}`, 9, false);
-          if (app.note && app.note.trim()) {
-            y -= 13;
-            addLine(40, y, `Ghi chu: ${app.note.trim()}`, 9, true);
+          if (horizontalLocked) {
+            swipeBlockClickUntil = Date.now() + 260;
+            if (lastDeltaX <= -38) {
+              onSwipeNext();
+            } else if (lastDeltaX >= 38) {
+              onSwipePrev();
+            }
           }
-          y -= 8;
-          addRectLine(40, y, 555);
-          y -= 16;
+          horizontalLocked = false;
+          lastDeltaX = 0;
+        }
+
+        gridEl.addEventListener("touchend", endSwipe, { passive: true });
+        gridEl.addEventListener("touchcancel", endSwipe, { passive: true });
+      }
+
+      function triggerGridSlideAnimation(gridEl, dir) {
+        if (!gridEl || !dir) return;
+        gridEl.classList.remove("slide-next", "slide-prev");
+        void gridEl.offsetWidth;
+        gridEl.classList.add(dir === "next" ? "slide-next" : "slide-prev");
+      }
+
+      /* ================= WEIGHING ACTIONS ================= */
+      function addEntry() {
+        if (app.status !== "active") {
+          showToast("Phiếu đang tạm dừng hoặc đã kết thúc.");
+          return;
+        }
+        const kgVal = Number(app.kg) || 0;
+        const gramVal = Number(app.gram) || 0;
+        if (kgVal === 0 && gramVal === 0) {
+          showToast("Vui lòng chọn số ký hoặc số gam lớn hơn 0.");
+          return;
+        }
+        app.entries.push({ kg: kgVal, gram: gramVal });
+        persist();
+        render();
+      }
+
+      function undoLastEntry() {
+        if (app.entries.length === 0) return;
+        const removed = app.entries.pop();
+        const wText = formatWeight(removed.kg + removed.gram / 1000);
+        recordAuditIfFinished(`Xóa lần cân gần nhất (${wText} kg)`);
+        persist();
+        render();
+        showToast(`Đã xóa lần cân ${wText} kg`);
+      }
+
+      function togglePauseSession() {
+        if (app.status === "finished") return;
+        if (app.status === "active") {
+          if (app.entries.length === 0) {
+            showToast("Chưa có lần cân nào để tạm dừng.");
+            return;
+          }
+          app.status = "paused";
+          persist();
+          render();
+          showToast("Đã tạm dừng phiếu cân và lưu vào Lịch sử.");
         } else {
-          addLine(40, y, `BANG KE CAN NONG SAN (tiep theo) - Ngay: ${new Date().toLocaleDateString("vi-VN")}`, 10, true);
-          y -= 16;
+          app.status = "active";
+          persist();
+          render();
+          showToast("Tiếp tục cân!");
         }
-      };
+      }
 
-      const flushPage = () => {
-        pagesLines.push(lines.join("\n"));
-      };
-
-      startNewPage(true);
-
-      const colX = [45, 145, 245, 345, 445];
-      const blockEstimatedHeight = (batchSize + 3) * 12 + 16;
-
-      dotList.forEach(dot => {
-        if (y - blockEstimatedHeight < 75) {
-          flushPage();
-          startNewPage(false);
+      function finishOrReopenSession() {
+        if (app.status === "finished") {
+          askConfirm(
+            "Mở cân tiếp phiếu này?",
+            "Phiếu sẽ chuyển lại trạng thái Đang cân để bạn thêm bao mới.",
+            function () {
+              app.status = "active";
+              persist();
+              render();
+              showToast("Đã mở lại phiếu để cân tiếp.");
+            }
+          );
+          return;
         }
-
-        addLine(40, y, `Dot can thu ${dot.dotNumber} (tu lan #${dot.startStt} den #${dot.endStt})`, 9.5, true);
-        y -= 4;
-        addRectLine(40, y, 555);
-        y -= 11;
-
-        for (let r = 0; r < batchSize; r++) {
-          dot.cols.forEach((col, ci) => {
-            const cell = col.items[r];
-            addLine(colX[ci], y, cell ? cell.label : "-", 8.5, false);
-          });
-          y -= 11;
+        if (app.entries.length === 0) {
+          showToast("Chưa có lần cân nào để kết thúc.");
+          return;
         }
+        askConfirm(
+          "Kết thúc & chốt sổ phiếu cân?",
+          "Sau khi kết thúc, phiếu được lưu vào Lịch sử. Mọi chỉnh sửa về sau đều được ghi nhật ký.",
+          function () {
+            app.status = "finished";
+            persist();
+            render();
+            showToast("Đã chốt sổ và lưu vào Lịch sử!");
+          }
+        );
+      }
 
-        addRectLine(40, y + 7, 555);
-        dot.cols.forEach((col, ci) => {
-          addLine(colX[ci], y, col.hasAny ? `Cong: ${col.totalLabel}` : "-", 8.5, true);
+      function startNewSession() {
+        const doReset = function () {
+          const savedHistory = app.history;
+          const savedCfg = JSON.parse(JSON.stringify(app.cfg));
+          const fresh = defaultState();
+          fresh.history = savedHistory;
+          fresh.cfg = savedCfg;
+          fresh.cfg.farmer = "";
+          fresh.cfg.note = "";
+          fresh.kg = Math.min(Math.max(50, savedCfg.minKg), savedCfg.maxKg);
+          fresh.kgStart = Math.max(savedCfg.minKg, Math.min(46, savedCfg.maxKg - 9));
+          fresh.gram = getMinGramValue();
+          app = fresh;
+          writeStorage(app);
+          render();
+          showToast("Đã tạo phiếu cân mới!");
+        };
+
+        if (app.entries.length > 0 && app.status === "active") {
+          askConfirm(
+            "Tạo phiếu cân mới?",
+            "Phiếu hiện tại sẽ được lưu vào Lịch sử ở trạng thái Tạm dừng trước khi mở phiếu mới.",
+            function () {
+              app.status = "paused";
+              syncCurrentSessionToHistory();
+              doReset();
+            }
+          );
+        } else {
+          doReset();
+        }
+      }
+
+      /* ================= QUICK EDIT MODALS ================= */
+      function openQuickCropModal() {
+        const input = document.getElementById("quickCropInput");
+        input.value = app.cfg.crop || "Lúa tươi";
+        const wrap = document.getElementById("cropPresetChips");
+        wrap.innerHTML = "";
+        CROP_PRESETS.forEach(name => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-btn" + (input.value.trim().toLowerCase() === name.toLowerCase() ? " active" : "");
+          btn.textContent = name;
+          btn.onclick = function () {
+            input.value = name;
+            wrap.querySelectorAll(".chip-btn").forEach(c => c.classList.remove("active"));
+            btn.classList.add("active");
+          };
+          wrap.appendChild(btn);
         });
-        y -= 12;
-
-        addLine(40, y, `Tong dot can thu ${dot.dotNumber}: ${dot.dotLabel} kg`, 9.5, true);
-        y -= 16;
-      });
-
-      let totalGrams = 0;
-      app.items.forEach(it => { totalGrams += toGrams(it); });
-      const totalKg = totalGrams / 1000;
-      const conv = totalKg / u.factor;
-      const money = conv * c.price;
-
-      if (y < 95) {
-        flushPage();
-        startNewPage(false);
+        openModal("quickCropModal");
+        setTimeout(() => { input.focus(); input.select(); }, 60);
       }
 
-      addRectLine(40, y + 10, 555);
-      addLine(40, y, `Tong so lan can: ${app.items.length}   |   Tong so ky: ${totalKg.toLocaleString("en-US", { maximumFractionDigits: 3 })} kg (${conv.toLocaleString("en-US", { maximumFractionDigits: 3 })} ${u.label})`, 9.5, true);
-      y -= 14;
-      addLine(40, y, `Gia ban: ${Math.round(c.price).toLocaleString("en-US")} d/${u.label}   |   Thanh tien: ${Math.round(money).toLocaleString("en-US")} d`, 10, true);
+      function saveQuickCrop() {
+        const val = document.getElementById("quickCropInput").value.trim() || "Lúa tươi";
+        const oldVal = app.cfg.crop;
+        if (val !== oldVal) {
+          app.cfg.crop = val;
+          recordAuditIfFinished(`Đổi loại nông sản: "${oldVal}" → "${val}"`);
+          persist();
+          render();
+        }
+        closeModal("quickCropModal");
+        showToast("Đã cập nhật loại nông sản.");
+      }
 
-      y -= 30;
-      addLine(80, y, "Nguoi can (Ky ten)", 9, true);
-      addLine(370, y, "Ba con / Nong dan (Ky ten)", 9, true);
+      function openQuickFarmerModal() {
+        const fInput = document.getElementById("quickFarmerInput");
+        const nInput = document.getElementById("quickNoteInput");
+        fInput.value = app.cfg.farmer || "";
+        nInput.value = app.cfg.note || "";
+        openModal("quickFarmerModal");
+        setTimeout(() => { fInput.focus(); fInput.select(); }, 60);
+      }
 
-      flushPage();
+      function saveQuickFarmer() {
+        const newFarmer = document.getElementById("quickFarmerInput").value.trim();
+        const newNote = document.getElementById("quickNoteInput").value.trim();
+        const oldFarmer = app.cfg.farmer || "";
+        if (newFarmer !== oldFarmer) {
+          recordAuditIfFinished(`Đổi tên bà con: "${oldFarmer || "Trống"}" → "${newFarmer || "Trống"}"`);
+        }
+        app.cfg.farmer = newFarmer;
+        app.cfg.note = newNote;
+        persist();
+        render();
+        closeModal("quickFarmerModal");
+        showToast("Đã lưu thông tin bà con.");
+      }
 
-      const pageCount = pagesLines.length;
-      const pageObjIds = [];
-      let nextObjId = 5;
-      const pageObjects = [];
+      function openQuickPriceModal() {
+        const pInput = document.getElementById("quickPriceInput");
+        const uSelect = document.getElementById("quickUnitSelect");
+        pInput.value = app.cfg.price || 0;
+        uSelect.value = app.cfg.unit || "kg";
+        openModal("quickPriceModal");
+        setTimeout(() => { pInput.focus(); pInput.select(); }, 60);
+      }
 
-      for (let i = 0; i < pageCount; i++) {
-        const pageId = nextObjId++;
-        const contentId = nextObjId++;
-        pageObjIds.push(`${pageId} 0 R`);
-        const streamContent = pagesLines[i];
-        pageObjects.push(
-          `${pageId} 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 ${pageH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >> endobj`
+      function saveQuickPrice() {
+        const newPrice = Math.max(0, Number(document.getElementById("quickPriceInput").value) || 0);
+        const newUnit = document.getElementById("quickUnitSelect").value || "kg";
+        const oldPrice = app.cfg.price;
+        const oldUnit = app.cfg.unit;
+        if (newPrice !== oldPrice || newUnit !== oldUnit) {
+          app.cfg.price = newPrice;
+          app.cfg.unit = newUnit;
+          recordAuditIfFinished(`Đổi đơn giá: ${oldPrice.toLocaleString("vi-VN")}đ/${oldUnit} → ${newPrice.toLocaleString("vi-VN")}đ/${newUnit}`);
+          persist();
+          render();
+        }
+        closeModal("quickPriceModal");
+        showToast("Đã cập nhật đơn giá.");
+      }
+
+      /* ================= EDIT SINGLE ENTRY ================= */
+      function openEditEntryModal(index) {
+        const item = app.entries[index];
+        if (!item) return;
+        editingIndex = index;
+        document.getElementById("editEntryTitle").textContent = `Sửa lần cân #${index + 1}`;
+        document.getElementById("editEntryKg").value = item.kg;
+        document.getElementById("editEntryGram").value = item.gram;
+        openModal("editEntryModal");
+      }
+
+      function saveEditedEntry() {
+        if (editingIndex === null || !app.entries[editingIndex]) return;
+        const newKg = Math.max(0, Math.min(999, Math.floor(Number(document.getElementById("editEntryKg").value) || 0)));
+        const newGram = Math.max(0, Math.min(950, Math.floor(Number(document.getElementById("editEntryGram").value) || 0)));
+        if (newKg === 0 && newGram === 0) {
+          showToast("Số cân phải lớn hơn 0.");
+          return;
+        }
+        const oldItem = app.entries[editingIndex];
+        const oldText = formatWeight(oldItem.kg + oldItem.gram / 1000);
+        const newText = formatWeight(newKg + newGram / 1000);
+
+        app.entries[editingIndex] = { kg: newKg, gram: newGram };
+        if (oldText !== newText) {
+          recordAuditIfFinished(`Sửa lần #${editingIndex + 1}: ${oldText} kg → ${newText} kg`);
+        }
+        editingIndex = null;
+        persist();
+        render();
+        closeModal("editEntryModal");
+        showToast("Đã cập nhật số cân.");
+      }
+
+      function deleteEditedEntry() {
+        if (editingIndex === null || !app.entries[editingIndex]) return;
+        const removed = app.entries.splice(editingIndex, 1)[0];
+        const wText = formatWeight(removed.kg + removed.gram / 1000);
+        recordAuditIfFinished(`Xóa lần #${editingIndex + 1} (${wText} kg)`);
+        editingIndex = null;
+        persist();
+        render();
+        closeModal("editEntryModal");
+        showToast(`Đã xóa lần cân ${wText} kg`);
+      }
+
+      /* ================= SETTINGS MODAL ================= */
+      function openSettingsModal() {
+        const c = app.cfg;
+        document.getElementById("cfgMinKg").value = c.minKg;
+        document.getElementById("cfgMaxKg").value = c.maxKg;
+        document.getElementById("cfgMinGram").value = getMinGramValue();
+        document.getElementById("cfgMaxGram").value = getMaxGramValue();
+        document.getElementById("cfgGramStep").value = String(getGramStep());
+        document.getElementById("cfgBatchSize").value = getRowsPerCol(c);
+        document.getElementById("cfgUnit").value = c.unit || "kg";
+        document.getElementById("cfgPrice").value = c.price || 0;
+        document.getElementById("cfgCrop").value = c.crop || "Lúa tươi";
+        document.getElementById("cfgFarmer").value = c.farmer || "";
+        document.getElementById("cfgNote").value = c.note || "";
+        openModal("settingsModal");
+      }
+
+      function saveSettings() {
+        let minKg = Math.max(0, Math.floor(Number(document.getElementById("cfgMinKg").value) || 1));
+        let maxKg = Math.max(minKg + 1, Math.min(999, Math.floor(Number(document.getElementById("cfgMaxKg").value) || 200)));
+        const minGram = Math.max(0, Math.min(900, Math.floor(Number(document.getElementById("cfgMinGram").value) || 0)));
+        const maxGram = Math.max(minGram, Math.min(950, Math.floor(Number(document.getElementById("cfgMaxGram").value) || 950)));
+        const gramStep = Number(document.getElementById("cfgGramStep").value) || 200;
+        const batchSize = Math.max(1, Math.min(20, Math.floor(Number(document.getElementById("cfgBatchSize").value) || 5)));
+        const unit = document.getElementById("cfgUnit").value || "kg";
+        const price = Math.max(0, Number(document.getElementById("cfgPrice").value) || 0);
+        const crop = document.getElementById("cfgCrop").value.trim() || "Lúa tươi";
+        const farmer = document.getElementById("cfgFarmer").value.trim();
+        const note = document.getElementById("cfgNote").value.trim();
+
+        const oldPrice = app.cfg.price;
+        const oldCrop = app.cfg.crop;
+
+        app.cfg = { minKg, maxKg, minGram, maxGram, gramStep, batchSize, unit, price, crop, farmer, note };
+        if (app.kg < minKg) app.kg = minKg;
+        if (app.kg > maxKg) app.kg = maxKg;
+        if (app.kgStart < minKg) app.kgStart = minKg;
+        if (app.kgStart > maxKg) app.kgStart = Math.max(minKg, maxKg - 9);
+        app.gramOffset = 0;
+        const availGrams = getAllGramValues();
+        if (!availGrams.includes(app.gram)) {
+          app.gram = availGrams[0];
+        }
+
+        if (oldPrice !== price || oldCrop !== crop) {
+          recordAuditIfFinished(`Cập nhật cài đặt (${crop}, ${price.toLocaleString("vi-VN")}đ/${unit})`);
+        }
+
+        persist();
+        render();
+        closeModal("settingsModal");
+        showToast("Đã lưu cài đặt!");
+      }
+
+      /* ================= TEXT BACKUP & RESTORE ================= */
+      function encodeBackupPayload() {
+        syncCurrentSessionToHistory();
+        const payload = {
+          v: 1,
+          exportedAt: Date.now(),
+          current: {
+            sessionId: app.sessionId,
+            createdAt: app.createdAt,
+            status: app.status,
+            entries: app.entries,
+            editLogs: app.editLogs,
+            cfg: app.cfg
+          },
+          history: app.history
+        };
+        const jsonStr = JSON.stringify(payload);
+        const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        return "CNS_BK1:" + b64;
+      }
+
+      function decodeBackupPayload(rawText) {
+        const cleaned = (rawText || "").trim();
+        if (!cleaned.startsWith("CNS_BK1:")) {
+          throw new Error("Mã sao lưu không hợp lệ (phải bắt đầu bằng CNS_BK1:).");
+        }
+        const b64 = cleaned.slice("CNS_BK1:".length).trim();
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const data = JSON.parse(jsonStr);
+        if (!data || typeof data !== "object" || !Array.isArray(data.history)) {
+          throw new Error("Dữ liệu bên trong mã sao lưu bị thiếu.");
+        }
+        return data;
+      }
+
+      function copyTextSafely(text, successMessage) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMessage);
+          }).catch(() => {
+            fallbackExecCopy(text, successMessage);
+          });
+        } else {
+          fallbackExecCopy(text, successMessage);
+        }
+      }
+
+      function fallbackExecCopy(text, successMessage) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMessage);
+        } catch (e) {
+          showToast("Hãy chọn đoạn mã trong ô và bấm Sao chép.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function openBackupModalClean(focusImport) {
+        closeAllModals();
+        const code = encodeBackupPayload();
+        document.getElementById("backupExportText").value = code;
+        document.getElementById("backupImportText").value = "";
+        openModal("backupModal");
+        if (focusImport) {
+          setTimeout(() => {
+            document.getElementById("backupImportText").focus();
+          }, 80);
+        }
+      }
+
+      function handleBackupImport(mode) {
+        const raw = document.getElementById("backupImportText").value;
+        let parsed;
+        try {
+          parsed = decodeBackupPayload(raw);
+        } catch (err) {
+          showToast(err.message || "Mã sao lưu không hợp lệ.");
+          return;
+        }
+
+        if (mode === "merge") {
+          const existingIds = new Set(app.history.map(h => h.sessionId));
+          let addedCount = 0;
+          parsed.history.forEach(item => {
+            if (item && item.sessionId && !existingIds.has(item.sessionId)) {
+              app.history.push(item);
+              existingIds.add(item.sessionId);
+              addedCount++;
+            }
+          });
+          app.history.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+          persist();
+          render();
+          closeAllModals();
+          showToast(`Đã gộp thêm ${addedCount} phiếu vào Lịch sử!`);
+        } else {
+          const cur = parsed.current || {};
+          app.sessionId = cur.sessionId || makeSessionId();
+          app.createdAt = cur.createdAt || Date.now();
+          app.status = cur.status || "active";
+          app.entries = Array.isArray(cur.entries) ? cur.entries : [];
+          app.editLogs = Array.isArray(cur.editLogs) ? cur.editLogs : [];
+          app.cfg = Object.assign(defaultState().cfg, cur.cfg || {});
+          app.history = parsed.history || [];
+          persist();
+          render();
+          closeAllModals();
+          showToast(`Đã khôi phục toàn bộ (${app.history.length} phiếu)!`);
+        }
+      }
+
+      /* ================= HISTORY MODAL ================= */
+      function openHistoryModal() {
+        syncCurrentSessionToHistory();
+        renderHistoryList();
+        openModal("historyModal");
+      }
+
+      function renderHistoryList() {
+        const wrap = document.getElementById("historyListWrap");
+        const query = (document.getElementById("historySearchInput").value || "").trim().toLowerCase();
+
+        const list = app.history.filter(item => {
+          if (historyFilter !== "all" && item.status !== historyFilter) return false;
+          if (!query) return true;
+          const dateStr = formatDateTime(item.updatedAt || item.createdAt).toLowerCase();
+          const farmer = (item.cfg?.farmer || "").toLowerCase();
+          const crop = (item.cfg?.crop || "").toLowerCase();
+          const note = (item.cfg?.note || "").toLowerCase();
+          return dateStr.includes(query) || farmer.includes(query) || crop.includes(query) || note.includes(query);
+        });
+
+        if (list.length === 0) {
+          wrap.innerHTML = `<div class="empty-state">Không có phiếu cân nào phù hợp.</div>`;
+          return;
+        }
+
+        wrap.innerHTML = "";
+        list.forEach(item => {
+          const stats = calcTotals(item.entries, item.cfg || app.cfg);
+          const isPaused = item.status === "paused";
+          const isFinished = item.status === "finished";
+          const badgeClass = isFinished ? "status-finished" : (isPaused ? "status-paused" : "status-active");
+          const badgeText = isFinished ? "✓ Đã kết thúc" : (isPaused ? "⏸ Tạm dừng" : "Đang cân");
+          const farmerText = item.cfg?.farmer ? ` • 👤 ${item.cfg.farmer}` : "";
+          const editCount = (item.editLogs || []).length;
+
+          const card = document.createElement("div");
+          card.className = "history-item";
+          card.innerHTML = `
+            <div class="history-item-top">
+              <span class="history-date">${formatDateTime(item.updatedAt || item.createdAt)}</span>
+              <span class="status-badge ${badgeClass}">${badgeText}</span>
+            </div>
+            <div class="history-meta">🌾 ${escapeHtml(item.cfg?.crop || "Lúa tươi")}${escapeHtml(farmerText)}</div>
+            <div class="history-stats">
+              ${stats.count} lần • Tổng: ${formatWeight(stats.totalKg)} kg • Tiền: <strong style="color:#15803d;">${formatMoney(stats.money)}</strong>
+              ${editCount > 0 ? `<br><span style="color:#b45309;font-size:12px;">✎ Có ${editCount} chỉnh sửa sau chốt sổ</span>` : ""}
+            </div>
+          `;
+
+          const btnRow = document.createElement("div");
+          btnRow.className = "history-item-actions";
+
+          const btnLoad = document.createElement("button");
+          btnLoad.type = "button";
+          btnLoad.className = "h-btn primary";
+          btnLoad.textContent = isPaused ? "▶ Tiếp tục cân" : "Mở xem / Sửa";
+          btnLoad.onclick = function () {
+            loadHistoryItemToMain(item.sessionId);
+          };
+
+          const btnPdf = document.createElement("button");
+          btnPdf.type = "button";
+          btnPdf.className = "h-btn";
+          btnPdf.textContent = "In PDF";
+          btnPdf.onclick = function () {
+            exportSessionToPdf(item);
+          };
+
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "h-btn del";
+          btnDel.textContent = "Xóa";
+          btnDel.onclick = function () {
+            askConfirm("Xóa phiếu cân này?", "Phiếu cân sẽ bị xóa khỏi Lịch sử.", function () {
+              app.history = app.history.filter(h => h.sessionId !== item.sessionId);
+              if (app.sessionId === item.sessionId) {
+                const fresh = defaultState();
+                fresh.history = app.history;
+                fresh.cfg = JSON.parse(JSON.stringify(app.cfg));
+                app = fresh;
+              }
+              writeStorage(app);
+              render();
+              renderHistoryList();
+              showToast("Đã xóa phiếu khỏi Lịch sử.");
+            });
+          };
+
+          btnRow.appendChild(btnLoad);
+          btnRow.appendChild(btnPdf);
+          btnRow.appendChild(btnDel);
+          card.appendChild(btnRow);
+          wrap.appendChild(card);
+        });
+      }
+
+      function loadHistoryItemToMain(sessionId) {
+        const found = app.history.find(h => h.sessionId === sessionId);
+        if (!found) return;
+        app.sessionId = found.sessionId;
+        app.createdAt = found.createdAt;
+        app.status = found.status === "paused" ? "active" : found.status;
+        app.entries = JSON.parse(JSON.stringify(found.entries || []));
+        app.editLogs = JSON.parse(JSON.stringify(found.editLogs || []));
+        app.cfg = Object.assign(defaultState().cfg, found.cfg || {});
+        persist();
+        render();
+        closeAllModals();
+        showToast(app.status === "active" ? "Đã mở phiếu để tiếp tục cân!" : "Đã mở phiếu đã kết thúc.");
+      }
+
+      /* ================= MULTI-PAGE A4 PDF EXPORT ================= */
+      function exportSessionToPdf(sessionObj) {
+        const target = sessionObj || {
+          createdAt: app.createdAt,
+          updatedAt: Date.now(),
+          status: app.status,
+          entries: app.entries,
+          editLogs: app.editLogs,
+          cfg: app.cfg
+        };
+
+        if (!target.entries || target.entries.length === 0) {
+          showToast("Chưa có dữ liệu cân để xuất PDF.");
+          return;
+        }
+
+        const stats = calcTotals(target.entries, target.cfg);
+        const unitObj = UNIT_INFO[target.cfg.unit] || UNIT_INFO.kg;
+        const rowsPerCol = getRowsPerCol(target.cfg);
+        const colsCount = 5;
+        const perBatchCap = rowsPerCol * colsCount;
+        const sheet = document.getElementById("printSheet");
+
+        let batchesPrintHtml = "";
+        for (let bStart = 0; bStart < target.entries.length; bStart += perBatchCap) {
+          const chunk = target.entries.slice(bStart, bStart + perBatchCap);
+          const batchNum = Math.floor(bStart / perBatchCap) + 1;
+          const batchGrams = chunk.reduce((s, x) => s + x.kg * 1000 + x.gram, 0);
+
+          let bodyRows = "";
+          for (let r = 0; r < rowsPerCol; r++) {
+            let tds = "";
+            for (let cIdx = 0; cIdx < colsCount; cIdx++) {
+              const localIdx = cIdx * rowsPerCol + r;
+              const item = chunk[localIdx];
+              if (item) {
+                tds += `<td style="font-weight:700;">${formatWeight(item.kg + item.gram / 1000)}</td>`;
+              } else {
+                tds += `<td style="color:#999;font-weight:400;">-</td>`;
+              }
+            }
+            bodyRows += `<tr>${tds}</tr>`;
+          }
+
+          let colSumCells = "";
+          for (let cIdx = 0; cIdx < colsCount; cIdx++) {
+            let colG = 0;
+            let hasAny = false;
+            for (let r = 0; r < rowsPerCol; r++) {
+              const item = chunk[cIdx * rowsPerCol + r];
+              if (item) {
+                colG += item.kg * 1000 + item.gram;
+                hasAny = true;
+              }
+            }
+            colSumCells += `<td style="background:#e6f7ed !important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact;">${hasAny ? formatWeight(colG / 1000) : "-"}</td>`;
+          }
+
+          batchesPrintHtml += `
+            <div style="margin-bottom:14px;page-break-inside:avoid;">
+              <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;">
+                <span>Đợt cân thứ ${batchNum} (từ lần #${bStart + 1} đến #${bStart + chunk.length})</span>
+                <span style="font-weight:700;">Tổng: ${formatWeight(batchGrams / 1000)} kg</span>
+              </div>
+              <table class="p-table" style="margin-bottom:0;table-layout:fixed;">
+                <tbody>
+                  ${bodyRows}
+                  <tr>${colSumCells}</tr>
+                </tbody>
+              </table>
+              <div style="border:1px solid #333;border-top:none;text-align:center;font-weight:700;padding:5px;background:#f8fafc !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;">
+                Tổng đợt cân thứ ${batchNum}: ${formatWeight(batchGrams / 1000)} kg
+              </div>
+            </div>
+          `;
+        }
+
+        let auditHtml = "";
+        if (target.editLogs && target.editLogs.length > 0) {
+          auditHtml = `
+            <div style="margin-bottom:12px;font-size:11pt;font-weight:400;border:1px solid #666;padding:8px;">
+              <div style="font-weight:700;">Nhật ký chỉnh sửa sau khi kết thúc:</div>
+              <ul style="margin:4px 0 0 18px;padding:0;">
+                ${target.editLogs.map(l => `<li>[${escapeHtml(l.time)}] ${escapeHtml(l.text)}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+        }
+
+        sheet.innerHTML = `
+          <div class="p-header">
+            <h1>PHIẾU CÂN &amp; TÍNH TIỀN NÔNG SẢN</h1>
+            <div>Ngày giờ lập phiếu: ${formatDateTime(target.updatedAt || target.createdAt)}</div>
+          </div>
+          <div class="p-info-grid">
+            <div>Loại nông sản: ${escapeHtml(target.cfg.crop || "Lúa tươi")}</div>
+            <div>Bà con / Chủ hàng: ${escapeHtml(target.cfg.farmer || "....................")}</div>
+            <div>Đơn giá: ${(Number(target.cfg.price) || 0).toLocaleString("vi-VN")} đ / ${unitObj.label}</div>
+            <div>Ghi chú: ${escapeHtml(target.cfg.note || "....................")}</div>
+          </div>
+          ${batchesPrintHtml}
+          <div class="p-totals">
+            <div>• Tổng số lần cân: ${stats.count} lần</div>
+            <div>• Tổng khối lượng cân: <span class="p-total-highlight">${formatWeight(stats.totalKg)} kg</span> (Quy đổi: ${formatWeight(stats.converted)} ${unitObj.label})</div>
+            <div class="p-total-highlight" style="font-size:15pt;margin-top:4px;">• TỔNG THÀNH TIỀN: ${formatMoney(stats.money)}</div>
+          </div>
+          ${auditHtml}
+          <div class="p-signs">
+            <div>
+              <div>BÊN BÁN (BÀ CON)</div>
+              <span style="font-size:11pt;">(Ký và ghi rõ họ tên)</span>
+            </div>
+            <div>
+              <div>BÊN MUA (THƯƠNG LÁI)</div>
+              <span style="font-size:11pt;">(Ký và ghi rõ họ tên)</span>
+            </div>
+          </div>
+        `;
+
+        setTimeout(() => {
+          window.print();
+        }, 120);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ================= MAIN RENDER ================= */
+      function render() {
+        const c = app.cfg;
+        const isLocked = app.status !== "active";
+
+        document.getElementById("btnOpenHistory").textContent = `Lịch sử (${app.history.length})`;
+
+        document.getElementById("metaCropText").textContent = c.crop || "Lúa tươi";
+        document.getElementById("metaFarmerText").textContent = c.farmer ? c.farmer : "Bà con";
+        const unitObj = UNIT_INFO[c.unit] || UNIT_INFO.kg;
+        document.getElementById("metaPriceText").textContent = `${(Number(c.price) || 0).toLocaleString("vi-VN")}đ/${unitObj.label}`;
+
+        const badge = document.getElementById("sessionStatusBadge");
+        badge.className = "status-badge " + (
+          app.status === "finished" ? "status-finished" : (app.status === "paused" ? "status-paused" : "status-active")
         );
-        pageObjects.push(
-          `${contentId} 0 obj << /Length ${streamContent.length} >> stream\n${streamContent}\nendstream endobj`
+        badge.textContent = app.status === "finished" ? "Đã chốt" : (app.status === "paused" ? "Tạm dừng" : "Đang cân");
+
+        const combinedWeight = Number(app.kg) + Number(app.gram) / 1000;
+        document.getElementById("selectedWeightDisplay").textContent = `${formatWeight(combinedWeight)} kg`;
+        document.getElementById("btnAddEntry").disabled = isLocked;
+
+        // KG Grid
+        const kgGrid = document.getElementById("kgGrid");
+        kgGrid.innerHTML = "";
+        const minKg = Number(c.minKg) || 1;
+        const maxKg = Number(c.maxKg) || 200;
+        const startK = Math.max(minKg, app.kgStart);
+        const endK = Math.min(maxKg, startK + 9);
+
+        document.getElementById("kgWindowText").textContent = `${startK} - ${endK} kg`;
+        document.getElementById("kgBoundsText").textContent = `${minKg} - ${maxKg}`;
+        document.getElementById("btnKgPrev").disabled = isLocked || startK <= minKg;
+        document.getElementById("btnKgNext").disabled = isLocked || endK >= maxKg;
+
+        for (let k = startK; k <= endK; k++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSel = Number(app.kg) === k;
+          btn.className = "num-btn" + (isSel ? " selected" : "");
+          btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+          btn.textContent = String(k);
+          btn.disabled = isLocked;
+          btn.onclick = () => selectKg(k);
+          kgGrid.appendChild(btn);
+        }
+
+        if (kgSlideDir) {
+          triggerGridSlideAnimation(kgGrid, kgSlideDir);
+          kgSlideDir = null;
+        }
+
+        // Gram Grid
+        const gramGrid = document.getElementById("gramGrid");
+        gramGrid.innerHTML = "";
+        const step = getGramStep();
+        const allGramVals = getAllGramValues();
+        const gramList = getGramListForCurrentPage();
+
+        document.getElementById("gramWindowText").textContent = `${gramList[0]}g - ${gramList[gramList.length - 1]}g`;
+        document.getElementById("gramStepText").textContent = `${step}g`;
+        document.getElementById("btnGramPrev").disabled = isLocked || app.gramOffset <= 0;
+        document.getElementById("btnGramNext").disabled = isLocked || (app.gramOffset + 5 >= allGramVals.length);
+
+        gramList.forEach(gVal => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSel = Number(app.gram) === gVal;
+          btn.className = "num-btn" + (isSel ? " selected" : "");
+          btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+          btn.textContent = `${gVal}g`;
+          btn.disabled = isLocked;
+          btn.onclick = () => selectGram(gVal);
+          gramGrid.appendChild(btn);
+        });
+
+        if (gramSlideDir) {
+          triggerGridSlideAnimation(gramGrid, gramSlideDir);
+          gramSlideDir = null;
+        }
+
+        // 4 Summary stats
+        const stats = calcTotals(app.entries, c);
+        document.getElementById("statCount").textContent = `${stats.count} lần`;
+        document.getElementById("statTotalKg").textContent = `${formatWeight(stats.totalKg)} kg`;
+        document.getElementById("statUnitLabel").textContent = unitObj.label;
+        document.getElementById("statConverted").textContent = `${formatWeight(stats.converted)} ${unitObj.label}`;
+        document.getElementById("statTotalMoney").textContent = formatMoney(stats.money);
+
+        // Action buttons state
+        const btnPause = document.getElementById("btnTogglePause");
+        const btnFinish = document.getElementById("btnFinishSession");
+        const btnUndo = document.getElementById("btnUndoLast");
+
+        if (app.status === "paused") {
+          btnPause.className = "act-btn act-resume";
+          btnPause.textContent = "▶ Tiếp tục";
+          btnPause.disabled = false;
+        } else if (app.status === "finished") {
+          btnPause.className = "act-btn act-pause";
+          btnPause.textContent = "⏸ Tạm dừng";
+          btnPause.disabled = true;
+        } else {
+          btnPause.className = "act-btn act-pause";
+          btnPause.textContent = "⏸ Tạm dừng";
+          btnPause.disabled = false;
+        }
+
+        if (app.status === "finished") {
+          btnFinish.className = "act-btn act-reopen";
+          btnFinish.textContent = "🔓 Mở lại";
+        } else {
+          btnFinish.className = "act-btn act-finish";
+          btnFinish.textContent = "✓ Kết thúc";
+        }
+
+        btnUndo.disabled = app.entries.length === 0;
+
+        // Batch blocks (5-column vertical-fill ledger table)
+        const blocksWrap = document.getElementById("blocksWrap");
+        const rowsPerCol = getRowsPerCol(c);
+        const colsCount = 5;
+        const perBatchCap = rowsPerCol * colsCount;
+
+        if (app.entries.length === 0) {
+          blocksWrap.innerHTML = `<div class="empty-state">Chưa có lần cân nào. Hãy chọn ký, gam rồi bấm + THÊM</div>`;
+        } else {
+          blocksWrap.innerHTML = "";
+          for (let bStart = 0; bStart < app.entries.length; bStart += perBatchCap) {
+            const chunk = app.entries.slice(bStart, bStart + perBatchCap);
+            const batchNum = Math.floor(bStart / perBatchCap) + 1;
+            const batchGrams = chunk.reduce((s, it) => s + it.kg * 1000 + it.gram, 0);
+            const batchTotalText = `${formatWeight(batchGrams / 1000)} kg`;
+
+            const block = document.createElement("div");
+            block.className = "batch-block";
+
+            const header = document.createElement("div");
+            header.className = "batch-header";
+            header.innerHTML = `
+              <span>Đợt cân thứ ${batchNum} (từ lần #${bStart + 1} đến #${bStart + chunk.length})</span>
+              <span class="batch-sum">Tổng: ${batchTotalText}</span>
+            `;
+            block.appendChild(header);
+
+            const table = document.createElement("table");
+            table.className = "ledger-table";
+            const tbody = document.createElement("tbody");
+
+            for (let r = 0; r < rowsPerCol; r++) {
+              const tr = document.createElement("tr");
+              for (let cIdx = 0; cIdx < colsCount; cIdx++) {
+                const td = document.createElement("td");
+                const localIdx = cIdx * rowsPerCol + r;
+                const entry = chunk[localIdx];
+                if (entry) {
+                  const globalIdx = bStart + localIdx;
+                  const btn = document.createElement("button");
+                  btn.type = "button";
+                  btn.className = "cell-val-btn";
+                  btn.title = `Sửa lần #${globalIdx + 1}`;
+                  btn.textContent = formatWeight(entry.kg + entry.gram / 1000);
+                  btn.onclick = () => openEditEntryModal(globalIdx);
+                  td.appendChild(btn);
+                } else {
+                  td.innerHTML = `<span class="cell-empty-dash">-</span>`;
+                }
+                tr.appendChild(td);
+              }
+              tbody.appendChild(tr);
+            }
+
+            const sumTr = document.createElement("tr");
+            sumTr.className = "ledger-col-sums";
+            for (let cIdx = 0; cIdx < colsCount; cIdx++) {
+              const td = document.createElement("td");
+              let colGrams = 0;
+              let hasValue = false;
+              for (let r = 0; r < rowsPerCol; r++) {
+                const entry = chunk[cIdx * rowsPerCol + r];
+                if (entry) {
+                  colGrams += entry.kg * 1000 + entry.gram;
+                  hasValue = true;
+                }
+              }
+              if (hasValue) {
+                td.textContent = formatWeight(colGrams / 1000);
+              } else {
+                td.className = "col-empty";
+                td.textContent = "-";
+              }
+              sumTr.appendChild(td);
+            }
+            tbody.appendChild(sumTr);
+            table.appendChild(tbody);
+            block.appendChild(table);
+
+            const footer = document.createElement("div");
+            footer.className = "batch-footer-total";
+            footer.textContent = `Tổng đợt cân thứ ${batchNum}: ${batchTotalText}`;
+            block.appendChild(footer);
+
+            blocksWrap.appendChild(block);
+          }
+        }
+
+        // Post-finish audit logs
+        const auditWrap = document.getElementById("auditWrap");
+        if (app.editLogs && app.editLogs.length > 0) {
+          auditWrap.innerHTML = `
+            <div class="audit-box">
+              <div class="audit-title">📝 Nhật ký chỉnh sửa sau khi Kết thúc (${app.editLogs.length}):</div>
+              ${app.editLogs.map(log => `<div class="audit-item">• [${escapeHtml(log.time)}] ${escapeHtml(log.text)}</div>`).join("")}
+            </div>
+          `;
+        } else {
+          auditWrap.innerHTML = "";
+        }
+      }
+
+      /* ================= EVENT LISTENERS & INITIALIZATION ================= */
+      function initEvents() {
+        document.getElementById("btnOpenSettings").onclick = openSettingsModal;
+        document.getElementById("btnOpenHistory").onclick = openHistoryModal;
+        document.getElementById("btnExportPdf").onclick = () => exportSessionToPdf(null);
+        document.getElementById("btnNewSession").onclick = startNewSession;
+
+        document.getElementById("btnQuickCrop").onclick = openQuickCropModal;
+        document.getElementById("btnQuickFarmer").onclick = openQuickFarmerModal;
+        document.getElementById("btnQuickPrice").onclick = openQuickPriceModal;
+
+        document.getElementById("btnAddEntry").onclick = addEntry;
+        document.getElementById("btnKgPrev").onclick = () => shiftKgWindow(-10);
+        document.getElementById("btnKgNext").onclick = () => shiftKgWindow(10);
+        document.getElementById("btnGramPrev").onclick = () => shiftGramWindow(-1);
+        document.getElementById("btnGramNext").onclick = () => shiftGramWindow(1);
+
+        document.getElementById("btnTogglePause").onclick = togglePauseSession;
+        document.getElementById("btnFinishSession").onclick = finishOrReopenSession;
+        document.getElementById("btnUndoLast").onclick = undoLastEntry;
+
+        document.getElementById("btnSaveQuickCrop").onclick = saveQuickCrop;
+        document.getElementById("btnSaveQuickFarmer").onclick = saveQuickFarmer;
+        document.getElementById("btnSaveQuickPrice").onclick = saveQuickPrice;
+
+        document.querySelectorAll("[data-price-delta]").forEach(btn => {
+          btn.onclick = function () {
+            const delta = Number(btn.getAttribute("data-price-delta")) || 0;
+            const inp = document.getElementById("quickPriceInput");
+            inp.value = Math.max(0, (Number(inp.value) || 0) + delta);
+          };
+        });
+
+        document.getElementById("btnSaveEntryEdit").onclick = saveEditedEntry;
+        document.getElementById("btnDeleteEntry").onclick = deleteEditedEntry;
+
+        document.getElementById("btnSaveSettings").onclick = saveSettings;
+        document.getElementById("btnOpenBackupFromSettings").onclick = () => openBackupModalClean(false);
+        document.getElementById("btnCopyCodeFromSettings").onclick = () => {
+          copyTextSafely(encodeBackupPayload(), "Đã chép mã sao lưu! Hãy dán gửi qua Zalo.");
+        };
+        document.getElementById("btnPasteCodeFromSettings").onclick = () => openBackupModalClean(true);
+        document.getElementById("btnOpenBackupFromHistory").onclick = () => openBackupModalClean(false);
+
+        document.getElementById("btnCopyBackupCode").onclick = () => {
+          const code = document.getElementById("backupExportText").value;
+          copyTextSafely(code, "Đã chép mã sao lưu! Hãy dán gửi qua Zalo.");
+        };
+
+        document.getElementById("btnPasteFromClipboard").onclick = function () {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            navigator.clipboard.readText().then(txt => {
+              document.getElementById("backupImportText").value = txt;
+              showToast("Đã dán mã từ bộ nhớ tạm.");
+            }).catch(() => {
+              const inp = document.getElementById("backupImportText");
+              inp.focus();
+              showToast("Chạm giữ vào ô và chọn Dán.");
+            });
+          } else {
+            const inp = document.getElementById("backupImportText");
+            inp.focus();
+            showToast("Chạm giữ vào ô và chọn Dán.");
+          }
+        };
+
+        document.getElementById("btnMergeBackup").onclick = () => handleBackupImport("merge");
+        document.getElementById("btnOverwriteBackup").onclick = () => handleBackupImport("overwrite");
+
+        document.querySelectorAll("[data-hfilter]").forEach(tab => {
+          tab.onclick = function () {
+            historyFilter = tab.getAttribute("data-hfilter") || "all";
+            document.querySelectorAll("[data-hfilter]").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+            renderHistoryList();
+          };
+        });
+        document.getElementById("historySearchInput").oninput = renderHistoryList;
+
+        document.getElementById("btnConfirmOk").onclick = function () {
+          closeModal("confirmModal");
+          if (typeof confirmCallback === "function") {
+            const fn = confirmCallback;
+            confirmCallback = null;
+            fn();
+          }
+        };
+
+        document.querySelectorAll("[data-close-modal]").forEach(btn => {
+          btn.onclick = function () {
+            closeModal(btn.getAttribute("data-close-modal"));
+          };
+        });
+
+        document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+          backdrop.addEventListener("click", function (e) {
+            if (e.target === backdrop) {
+              backdrop.classList.remove("open");
+            }
+          });
+        });
+
+        bindGridSwipeGesture(
+          document.getElementById("kgGrid"),
+          () => shiftKgWindow(10),
+          () => shiftKgWindow(-10)
+        );
+        bindGridSwipeGesture(
+          document.getElementById("gramGrid"),
+          () => shiftGramWindow(1),
+          () => shiftGramWindow(-1)
         );
       }
 
-      const objects = [
-        "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
-        `2 0 obj << /Type /Pages /Kids [${pageObjIds.join(" ")}] /Count ${pageCount} >> endobj`,
-        "3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj",
-        "4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj",
-        ...pageObjects
-      ];
-
-      let pdf = "%PDF-1.4\n";
-      const offsets = [0];
-      objects.forEach(obj => {
-        offsets.push(pdf.length);
-        pdf += obj + "\n";
-      });
-      const xrefPos = pdf.length;
-      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-      for (let i = 1; i <= objects.length; i++) {
-        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      function loadAndBoot() {
+        generateAppIcons();
+        const saved = readStorage();
+        if (saved && typeof saved === "object") {
+          const base = defaultState();
+          app = Object.assign(base, saved);
+          app.cfg = Object.assign(base.cfg, saved.cfg || {});
+          app.entries = Array.isArray(saved.entries) ? saved.entries : [];
+          app.editLogs = Array.isArray(saved.editLogs) ? saved.editLogs : [];
+          app.history = Array.isArray(saved.history) ? saved.history : [];
+        }
+        initEvents();
+        render();
       }
-      pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
 
-      return new Blob([pdf], { type: "application/pdf" });
-    }
-
-    function downloadPDF() {
-      if (!app.items.length) {
-        showToast("Chưa có dữ liệu cân để xuất PDF");
-        return;
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadAndBoot);
+      } else {
+        loadAndBoot();
       }
-      try {
-        const blob = buildPDFBlob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        const dateStr = new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = `so-can-nong-san-${dateStr}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast("Đã xuất file PDF sổ cân");
-      } catch (err) {
-        showToast("Không xuất được file PDF trên trình duyệt này");
-      }
-    }
-
-    load();
+    })();
   </script>
 </body>
 </html>
